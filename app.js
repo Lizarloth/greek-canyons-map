@@ -1,128 +1,228 @@
-// Χάρτης φαραγγιών Ελλάδας. Τα δεδομένα είναι στο data/canyons.geojson.
-const HEX = { 1: "#2e9e5b", 2: "#8bbf3c", 3: "#f0b429", 4: "#e8702a", 5: "#c62f3a", 6: "#c62f3a", 7: "#c62f3a" };
-const colorOf = (p) => HEX[p.vertical] || "#7a8a90";
+// Χάρτης φαραγγιών Ελλάδας. Όλα τα δεδομένα: data/canyons.geojson
+{
+const HEX = { 1: "#1e8e3e", 2: "#7cb342", 3: "#f9ab00", 4: "#e8710a", 5: "#d93025", 6: "#d93025", 7: "#d93025" };
+const VLABEL = { 1: "Πολύ εύκολο", 2: "Εύκολο", 3: "Μέτριο", 4: "Δύσκολο", 5: "Πολύ δύσκολο", 6: "Ακραίο", 7: "Ακραίο" };
+const V_TXT = { 1: "ελάχιστα ή καθόλου ραπέλ", 2: "λίγα, μικρά ραπέλ (έως ~10 m)", 3: "ραπέλ έως ~30 m, απαιτεί τεχνική", 4: "πολλά ή μεγάλα ραπέλ, καλή τεχνική", 5: "ραπέλ άνω των 30 m, σύνθετες στάσεις" };
+const A_TXT = { 1: "χωρίς ή με ελάχιστο κολύμπι", 2: "λίγο κολύμπι, ήρεμα νερά", 3: "κολύμπι, άλματα, ροή", 4: "ισχυρή ροή, ρεύματα", 5: "πολύ ισχυρή ροή" };
+const C_TXT = { I: "σύντομο, εύκολη διαφυγή", II: "μισή μέρα, διαφυγή συνήθως εφικτή", III: "σχεδόν όλη μέρα, περιορισμένη διαφυγή", IV: "ολοήμερο, δύσκολη διαφυγή", V: "πολύ μακρύ, σχεδόν χωρίς διαφυγή", VI: "πολυήμερο" };
+const colorOf = (p) => HEX[p.vertical] || "#80868b";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const mins = (t) => { if (!t) return 0; const h = /(\d+)h/.exec(t), m = /h(\d+)|(\d+)min/.exec(t); return (h ? +h[1] * 60 : 0) + (m ? +(m[1] || m[2]) : 0); };
+const fmtMin = (n) => (n >= 60 ? Math.floor(n / 60) + "ώ" + (n % 60 ? " " + (n % 60) + "λ" : "") : n + "λ");
+const gmaps = (ll) => `https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}`;
+const I = {
+  dir: '<path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/>',
+  share: '<path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8a3 3 0 1 0-3-3c0 .2 0 .5.1.7L8 9.8A3 3 0 1 0 8 14.2l7.1 4.2c-.1.2-.1.4-.1.6a2.9 2.9 0 1 0 3-2.9z"/>',
+  zoom: '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.9 3A9 9 0 0 0 13 3.1V1h-2v2.1A9 9 0 0 0 3.1 11H1v2h2.1a9 9 0 0 0 7.9 7.9V23h2v-2.1a9 9 0 0 0 7.9-7.9H23v-2h-2.1zM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/>',
+  web: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.3-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.4 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h3c.3 1.3.8 2.5 1.3 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.6C8.9 5.5 8.4 6.7 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.4-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.5-1.1 1-2.3 1.3-3.6h3a8 8 0 0 1-4.3 3.6zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4z"/>',
+  park: '<path d="M13 3H6v18h4v-6h3a6 6 0 0 0 0-12zm.2 8H10V7h3.2a2 2 0 0 1 0 4z"/>',
+  flag: '<path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/>',
+  rope: '<path d="M12 2a3 3 0 0 0-1 5.8V22h2V7.8A3 3 0 0 0 12 2zm0 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>',
+  water: '<path d="M12 2s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/>',
+  cal: '<path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11z"/>',
+  car: '<path d="M18.9 6a1.5 1.5 0 0 0-1.4-1h-11c-.7 0-1.2.4-1.4 1L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8l-2.1-6zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11H5z"/>',
+  info: '<path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>',
+};
+const svg = (k) => `<svg viewBox="0 0 24 24">${I[k]}</svg>`;
+const pinSvg = (c, cls = "") => `<svg class="${cls}" viewBox="0 0 28 36" width="28" height="36"><path d="M14 1C7 1 1.5 6.4 1.5 13.3 1.5 22.6 14 35 14 35s12.5-12.4 12.5-21.7C26.5 6.4 21 1 14 1z" fill="${c}" stroke="#fff" stroke-width="1.5"/><circle cx="14" cy="13" r="4.6" fill="#fff"/></svg>`;
 
-const map = L.map("map", { zoomControl: true }).setView([38.6, 23.5], 6);
+// Χάρτης
+const map = L.map("map", { zoomControl: false, attributionControl: true }).setView([38.4, 23.6], 7);
+const voyager = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+  maxZoom: 19, subdomains: "abcd", attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' });
 const topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-  maxZoom: 17, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
-});
-const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-});
-const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-  maxZoom: 19, attribution: "Tiles © Esri"
-});
-topo.addTo(map);
-L.control.layers({ "Τοπογραφικός": topo, "Δρόμοι (OSM)": osm, "Δορυφορικός": sat }).addTo(map);
-L.control.scale({ imperial: false }).addTo(map);
-
+  maxZoom: 17, attribution: '© OpenStreetMap, SRTM | © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' });
+const sat = L.layerGroup([
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Imagery © Esri" }),
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }),
+]);
+voyager.addTo(map);
+L.control.zoom({ position: "bottomright" }).addTo(map);
+L.control.layers({ "Χάρτης": voyager, "Ανάγλυφο": topo, "Δορυφόρος": sat }, null, { position: "topright" }).addTo(map);
+L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
 const legend = L.control({ position: "bottomright" });
 legend.onAdd = () => {
   const d = L.DomUtil.create("div", "legend");
-  d.innerHTML = "<b>Κάθετη δυσκολία</b><br>" +
-    [[1, "v1 πολύ εύκολο"], [2, "v2 εύκολο"], [3, "v3 μέτριο"], [4, "v4 δύσκολο"], [5, "v5+ πολύ δύσκολο"]]
-      .map(([k, t]) => `<span class="dot" style="background:${HEX[k]}"></span>${t}`).join("<br>") +
-    `<br><span class="dot" style="background:#7a8a90"></span>άγνωστο`;
+  d.innerHTML = [1, 2, 3, 4, 5].map((k) => `<i style="background:${HEX[k]}"></i>v${k} ${VLABEL[k].toLowerCase()}`).join("<br>");
   return d;
 };
 legend.addTo(map);
 
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const gmaps = (ll) => `https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}`;
-const fmtTimes = (p) => [p.time_approach && `προσέγγιση ${p.time_approach}`, p.time_descent && `κατάβαση ${p.time_descent}`, p.time_return && `επιστροφή ${p.time_return}`].filter(Boolean).join(" · ");
+const items = [];
+const route = L.layerGroup().addTo(map);
+let active = null;
+const filt = { level: null, ops: false };
+const isMobile = () => matchMedia("(max-width: 720px)").matches;
+const side = $("side");
+const setSheet = (s) => { side.classList.remove("peek", "half"); if (s) side.classList.add(s); };
 
-function popupHtml(p) {
-  const rows = [
-    ["Δυσκολία", p.grade ? `<span class="badge" style="background:${colorOf(p)}">${esc(p.grade)}</span>` : "δεν έχει βαθμολογηθεί"],
-    ["Ραπέλ", p.rappels],
-    ["Μέγιστο ραπέλ", p.max_rappel_m && `${p.max_rappel_m} m`],
-    ["Σχοινί", p.rope],
-    ["Μήκος", p.length_m && `${p.length_m} m`],
-    ["Χρόνοι", fmtTimes(p)],
-    ["Shuttle", p.shuttle_km && `${p.shuttle_km} km μεταξύ εισόδου και εξόδου`],
-    ["Νερό", p.water],
-    ["Εποχή", p.season],
-    ["Βαθμός (OpenCanyon)", p.rating != null && `${p.rating}/5`],
-  ].filter(([, v]) => v != null && v !== "");
-  const links = [];
-  if (p.parking_entry) links.push(`<a href="${gmaps(p.parking_entry)}" target="_blank" rel="noopener">🚗 Πάρκινγκ εισόδου</a>`);
-  if (p.parking_exit && String(p.parking_exit) !== String(p.parking_entry)) links.push(`<a href="${gmaps(p.parking_exit)}" target="_blank" rel="noopener">🚗 Πάρκινγκ εξόδου</a>`);
-  links.push(`<button data-share="${esc(p.id)}">🔗 Κοινοποίηση</button>`);
-  const src = (p.sources || []).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(", ");
-  return `<div class="popup">
-    <h3>${esc(p.name_el || p.name)}</h3>
-    <div class="sub">${p.name_el ? esc(p.name) + " · " : ""}${esc(p.area)}</div>
-    <table>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${typeof v === "string" && v.startsWith("<") ? v : esc(v)}</td></tr>`).join("")}</table>
-    ${p.notes ? `<div class="notes">${esc(p.notes)}</div>` : ""}
-    <div class="links">${links.join("")}</div>
-    <div class="src">Πηγή: ${src}${p.verified ? "" : " · μη επαληθευμένο"}</div>
-  </div>`;
+function iconFor(p, sel) {
+  return L.divIcon({ className: "", html: pinSvg(colorOf(p), "pin" + (sel ? " sel" : "")), iconSize: [28, 36], iconAnchor: [14, 35], tooltipAnchor: [12, -20] });
 }
 
-const items = [];
-const routeLayer = L.layerGroup().addTo(map);
-let activeId = null;
+function hero(p) {
+  const c = colorOf(p);
+  return `<div class="hero" style="background:linear-gradient(180deg,${c}33,${c}11)"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 120V30l60 20 40-35 50 40 30-25v90z" fill="${c}" opacity=".35"/>
+    <path d="M400 120V20l-50 30-40-30-60 45-30-20v75z" fill="${c}" opacity=".35"/>
+    <path d="M0 120V60l50 15 40-25 45 40 15 30z" fill="${c}" opacity=".6"/>
+    <path d="M400 120V55l-40 20-45-30-40 45-25 30z" fill="${c}" opacity=".6"/>
+    <path d="M180 120c5-25 15-45 20-70 5 25 15 45 20 70z" fill="#4fa3e0" opacity=".7"/>
+  </svg></div>`;
+}
+
+function detailHtml(p) {
+  const tot = mins(p.time_approach) + mins(p.time_descent) + mins(p.time_return);
+  const stars = p.rating != null ? "★★★★★".slice(0, Math.round(p.rating)) + "☆☆☆☆☆".slice(0, 5 - Math.round(p.rating)) : "";
+  const dest = p.parking_entry || p.start;
+  const src = (p.sources || [])[0];
+  const stat = (v, l) => `<div><b>${v ?? "–"}</b><span>${l}</span></div>`;
+  const row = (ic, k, v) => (v == null || v === "" ? "" : `<div class="row">${svg(ic)}<div><div class="k">${k}</div><div>${v}</div></div></div>`);
+  const ll = (a) => `${a[0].toFixed(5)}, ${a[1].toFixed(5)}`;
+  const gradeTxt = p.grade ? [p.vertical && `v${p.vertical}: ${V_TXT[p.vertical] || ""}`, p.aquatic && `a${p.aquatic}: ${A_TXT[p.aquatic] || ""}`, p.commitment && `${p.commitment}: ${C_TXT[p.commitment] || ""}`].filter(Boolean).map(esc).join("<br>") : null;
+  const ops = (p.operators || []).map((o) => `<div class="op">
+      <div class="n">${esc(o.name)}</div>
+      ${o.offer ? `<div class="o">${esc(o.offer)}</div>` : ""}
+      <div class="facts">${[o.season, o.duration, o.min_age && "Ηλικία " + o.min_age, o.price_from && "Από " + o.price_from].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+      ${o.details ? `<p>${esc(o.details)}</p>` : ""}
+      <div class="lk">${(o.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join("")}</div>
+    </div>`).join("");
+  return `${hero(p)}
+  <div class="dhead">
+    <h2>${esc(p.name_el || p.name)}</h2>
+    <div class="sub">${p.name_el ? esc(p.name) + " · " : ""}${esc(p.area)}</div>
+    <div class="rating">${p.grade ? `<span class="grade" style="background:${colorOf(p)}">${esc(p.grade)}</span> ${esc(VLABEL[p.vertical] || "")}` : "Χωρίς βαθμολογία δυσκολίας"}
+      ${p.rating != null ? ` · <span>${p.rating}</span><span class="stars">${stars}</span>` : ""}</div>
+  </div>
+  <div class="actions">
+    <a class="act primary" href="${gmaps(dest)}" target="_blank" rel="noopener"><span class="c">${svg("dir")}</span>Οδηγίες</a>
+    <button class="act" data-share="${esc(p.id)}"><span class="c">${svg("share")}</span>Κοινοποίηση</button>
+    <button class="act" data-zoom="${esc(p.id)}"><span class="c">${svg("zoom")}</span>Εστίαση</button>
+    ${src ? `<a class="act" href="${esc(src.url)}" target="_blank" rel="noopener"><span class="c">${svg("web")}</span>Πηγή</a>` : ""}
+  </div>
+  <div class="stats">${stat(p.rappels, "ραπέλ")}${stat(p.max_rappel_m && p.max_rappel_m + " m", "μέγ. ραπέλ")}${stat(p.length_m && (p.length_m >= 1000 ? (p.length_m / 1000).toFixed(1) + " km" : p.length_m + " m"), "μήκος")}${stat(tot ? fmtMin(tot) : null, "συνολικά")}</div>
+  ${(p.time_approach || p.time_descent || p.time_return) ? `<div class="sec"><h3>Χρόνοι</h3><div class="timeline">
+    <div><b>${esc(p.time_approach || "–")}</b><span>προσέγγιση</span></div><div><b>${esc(p.time_descent || "–")}</b><span>κατάβαση</span></div><div><b>${esc(p.time_return || "–")}</b><span>επιστροφή</span></div></div></div>` : ""}
+  <div class="sec"><h3>Τεχνικά στοιχεία</h3>
+    ${row("info", "Βαθμολογία", gradeTxt)}
+    ${row("rope", "Σχοινί", p.rope && esc(p.rope))}
+    ${row("water", "Νερό", p.water && esc(p.water))}
+    ${row("cal", "Εποχή", p.season && esc(p.season))}
+    ${row("car", "Shuttle", p.shuttle_km && `${p.shuttle_km} km με αυτοκίνητο από την έξοδο στην είσοδο`)}
+  </div>
+  <div class="sec"><h3>Πρόσβαση</h3>
+    ${row("park", "Πάρκινγκ εισόδου", p.parking_entry && `<a href="${gmaps(p.parking_entry)}" target="_blank" rel="noopener">${ll(p.parking_entry)}</a>`)}
+    ${row("park", "Πάρκινγκ εξόδου", p.parking_exit && String(p.parking_exit) !== String(p.parking_entry) && `<a href="${gmaps(p.parking_exit)}" target="_blank" rel="noopener">${ll(p.parking_exit)}</a>`)}
+    ${row("flag", "Αρχή φαραγγιού", ll(p.start))}
+    ${row("flag", "Τέλος φαραγγιού", p.end && ll(p.end))}
+  </div>
+  <div class="sec"><h3>Οργανωμένες εκδρομές</h3>${ops || '<div class="empty">Δεν έχουμε καταγράψει ακόμα εταιρεία που να το κάνει. Αν ξέρεις κάποια, πρόσθεσέ τη στο <a href="https://github.com/Lizarloth/greek-canyons-map" target="_blank" rel="noopener">GitHub</a> ή γράψε στο group.</div>'}</div>
+  ${p.notes ? `<div class="sec"><h3>Σημειώσεις</h3><div class="note">${esc(p.notes)}</div></div>` : ""}
+  <div class="sec"><h3>Πηγές</h3><ul class="src">${(p.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join("")}</ul></div>
+  <div class="warn">${p.verified ? "Επαληθευμένο από την ομάδα." : "Μη επαληθευμένο από την ομάδα."} Οι πληροφορίες είναι ενδεικτικές και δεν αποτελούν οδηγό ασφαλείας. Τιμές και προγράμματα εταιρειών αλλάζουν, έλεγξε στη σελίδα τους.</div>`;
+}
 
 function select(id, { fly = true } = {}) {
   const it = items.find((x) => x.p.id === id);
   if (!it) return;
-  activeId = id;
-  routeLayer.clearLayers();
+  if (active) active.marker.setIcon(iconFor(active.p, false)).setZIndexOffset(0);
+  active = it;
+  it.marker.setIcon(iconFor(it.p, true)).setZIndexOffset(1000);
   const p = it.p;
-  if (p.end) L.polyline([p.start, p.end], { color: colorOf(p), weight: 4, dashArray: "6 6" }).addTo(routeLayer);
-  if (p.end) L.circleMarker(p.end, { radius: 5, color: "#fff", weight: 2, fillColor: "#333", fillOpacity: 1 }).bindTooltip("Τέλος").addTo(routeLayer);
-  [["parking_entry", "Π είσοδος"], ["parking_exit", "Π έξοδος"]].forEach(([k, t]) => {
-    if (p[k]) L.marker(p[k], { icon: L.divIcon({ className: "", html: '<div style="background:#1d4ed8;color:#fff;font-weight:700;border-radius:4px;width:20px;height:20px;text-align:center;line-height:20px;border:2px solid #fff">P</div>', iconSize: [24, 24] }) }).bindTooltip(t).addTo(routeLayer);
+  route.clearLayers();
+  if (p.end) {
+    L.polyline([p.start, p.end], { color: "#fff", weight: 8, opacity: 0.9 }).addTo(route);
+    L.polyline([p.start, p.end], { color: "#1a73e8", weight: 5 }).addTo(route);
+    L.circleMarker(p.end, { radius: 6, color: "#1a73e8", weight: 3, fillColor: "#fff", fillOpacity: 1 }).bindTooltip("Τέλος").addTo(route);
+  }
+  [["parking_entry", "Πάρκινγκ εισόδου"], ["parking_exit", "Πάρκινγκ εξόδου"]].forEach(([k, t]) => {
+    if (p[k]) L.marker(p[k], { icon: L.divIcon({ className: "", html: '<div style="width:20px;height:20px;border-radius:5px;background:#1a73e8;color:#fff;font:700 12px/20px Roboto,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 3px #0005">P</div>', iconSize: [24, 24] }) }).bindTooltip(t).addTo(route);
   });
-  if (fly) {
-    map.once("moveend", () => it.marker.openPopup());
-    map.flyTo(p.start, Math.max(map.getZoom(), 14), { duration: 0.8 });
-  } else it.marker.openPopup();
+  $("detail").innerHTML = detailHtml(p);
+  $("detail").hidden = false; $("detail").scrollTop = 0;
+  $("listview").hidden = true; $("chips").hidden = true;
+  $("back").hidden = false; $("searchico").style.display = "none";
+  $("q").value = p.name_el || p.name;
+  if (isMobile()) setSheet("half");
+  if (fly) focus(p);
   history.replaceState(null, "", "#" + id);
-  document.querySelectorAll("#list li").forEach((li) => li.classList.toggle("active", li.dataset.id === id));
-  document.getElementById("panel").classList.remove("open");
-  tb.textContent = "Λίστα"; tb.setAttribute("aria-expanded", false);
 }
 
-function toast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg; t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1800);
+function focus(p) {
+  const pts = [p.start, p.end, p.parking_entry, p.parking_exit].filter(Boolean);
+  const pad = isMobile() ? { paddingTopLeft: [30, 30], paddingBottomRight: [30, innerHeight * 0.6] } : { paddingTopLeft: [440, 60], paddingBottomRight: [60, 60] };
+  map.flyToBounds(L.latLngBounds(pts), { ...pad, maxZoom: 15, duration: 0.8 });
 }
+
+function back() {
+  if (active) active.marker.setIcon(iconFor(active.p, false)).setZIndexOffset(0);
+  active = null; route.clearLayers();
+  $("detail").hidden = true; $("listview").hidden = false; $("chips").hidden = false;
+  $("back").hidden = true; $("searchico").style.display = "";
+  $("q").value = ""; render();
+  history.replaceState(null, "", location.pathname);
+  if (isMobile()) setSheet("peek");
+}
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
 
 document.addEventListener("click", async (e) => {
-  const b = e.target.closest("[data-share]");
-  if (!b) return;
-  const url = location.origin + location.pathname + "#" + b.dataset.share;
+  const s = e.target.closest("[data-share]"), z = e.target.closest("[data-zoom]");
+  if (z && active) focus(active.p);
+  if (!s) return;
+  const url = location.origin + location.pathname + "#" + s.dataset.share;
   try {
-    if (navigator.share) await navigator.share({ title: document.title, url });
+    if (navigator.share && isMobile()) await navigator.share({ title: document.title, url });
     else { await navigator.clipboard.writeText(url); toast("Ο σύνδεσμος αντιγράφηκε"); }
-  } catch { /* ο χρήστης ακύρωσε */ }
+  } catch { /* ακύρωση */ }
 });
 
-function render() {
-  const q = document.getElementById("q").value.trim().toLowerCase();
-  const area = document.getElementById("area").value;
-  const vmax = +document.getElementById("vmax").value;
-  const list = document.getElementById("list");
-  list.innerHTML = "";
-  let n = 0;
-  items.forEach(({ p, marker }) => {
-    const hay = [p.name, p.name_el, p.area].join(" ").toLowerCase();
-    const ok = (!q || hay.includes(q)) && (!area || p.area === area) && (vmax >= 7 || (p.vertical && p.vertical <= vmax));
-    if (ok) {
-      n++;
-      marker.addTo(map);
-      const li = document.createElement("li");
-      li.dataset.id = p.id;
-      if (p.id === activeId) li.classList.add("active");
-      li.innerHTML = `<span class="dot" style="background:${colorOf(p)}"></span><div><div class="name">${esc(p.name_el || p.name)}</div><div class="meta">${esc(p.area)}${p.grade ? " · " + esc(p.grade) : ""}${p.rappels ? " · " + p.rappels + " ραπέλ" : ""}${p.max_rappel_m ? " · max " + p.max_rappel_m + " m" : ""}</div></div>`;
-      li.onclick = () => select(p.id);
-      list.appendChild(li);
-    } else marker.remove();
-  });
-  document.getElementById("count").textContent = `${n} από ${items.length} φαράγγια`;
+function matches(p) {
+  const q = $("q").value.trim().toLowerCase();
+  const area = $("area").value;
+  const v = p.vertical || 0;
+  const lv = filt.level === "easy" ? v && v <= 2 : filt.level === "mid" ? v === 3 : filt.level === "hard" ? v >= 4 : true;
+  return (!q || [p.name, p.name_el, p.area].join(" ").toLowerCase().includes(q)) && (!area || p.area === area) && lv && (!filt.ops || (p.operators || []).length);
 }
+
+function render(fit) {
+  const list = $("list");
+  list.innerHTML = "";
+  const shown = [];
+  items.forEach(({ p, marker }) => {
+    if (!matches(p)) { marker.remove(); return; }
+    marker.addTo(map); shown.push(p.start);
+    const li = document.createElement("li");
+    li.innerHTML = `${pinSvg(colorOf(p), "pinico")}<div><div class="name">${esc(p.name_el || p.name)}</div>
+      <div class="meta">${p.grade ? esc(p.grade) + " · " : ""}${esc(p.area)}</div>
+      <div class="meta">${[p.rappels && p.rappels + " ραπέλ", p.max_rappel_m && "μέγ. " + p.max_rappel_m + " m", p.time_descent && "κατάβαση " + p.time_descent].filter(Boolean).map(esc).join(" · ")}</div>
+      ${(p.operators || []).length ? `<div class="tag">Οργανωμένες εκδρομές · ${esc(p.operators.map((o) => o.name).filter((n) => !n.startsWith("Διάφοροι")).join(", "))}</div>` : ""}</div>`;
+    li.onclick = () => select(p.id);
+    list.appendChild(li);
+  });
+  $("count").textContent = `${shown.length} φαράγγια`;
+  if (fit && shown.length) map.flyToBounds(L.latLngBounds(shown), { paddingTopLeft: [isMobile() ? 30 : 440, 40], paddingBottomRight: [40, isMobile() ? 200 : 40], maxZoom: 12, duration: 0.6 });
+}
+
+$("q").addEventListener("input", () => { if (active) { active.marker.setIcon(iconFor(active.p, false)); active = null; route.clearLayers(); $("detail").hidden = true; $("listview").hidden = false; $("chips").hidden = false; $("back").hidden = true; $("searchico").style.display = ""; } render(); });
+$("q").addEventListener("focus", () => { if (isMobile() && side.classList.contains("peek")) setSheet(null); });
+$("area").addEventListener("change", () => { $("area").classList.toggle("on", !!$("area").value); render(true); });
+document.querySelectorAll("[data-level]").forEach((b) => b.addEventListener("click", () => {
+  filt.level = filt.level === b.dataset.level ? null : b.dataset.level;
+  document.querySelectorAll("[data-level]").forEach((x) => x.classList.toggle("on", x.dataset.level === filt.level));
+  render(true);
+}));
+document.querySelector("[data-ops]").addEventListener("click", (e) => { filt.ops = !filt.ops; e.currentTarget.classList.toggle("on", filt.ops); render(true); });
+$("back").addEventListener("click", back);
+$("handle").addEventListener("click", () => setSheet(side.classList.contains("peek") ? "half" : side.classList.contains("half") ? null : "peek"));
+map.on("click", () => { if (isMobile() && !active) setSheet("peek"); });
+
+const labels = () => {
+  const show = map.getZoom() >= 9;
+  items.forEach(({ marker }) => (show ? marker.openTooltip() : marker.closeTooltip()));
+};
+map.on("zoomend", labels);
 
 fetch("data/canyons.geojson")
   .then((r) => r.json())
@@ -132,29 +232,18 @@ fetch("data/canyons.geojson")
       .forEach((f) => {
         const p = f.properties;
         p.start = [f.geometry.coordinates[1], f.geometry.coordinates[0]];
-        const marker = L.circleMarker(p.start, { radius: 8, color: "#fff", weight: 2, fillColor: colorOf(p), fillOpacity: 0.95 })
-          .bindPopup(popupHtml(p), { maxWidth: 320, autoPanPaddingTopLeft: [50, 70], autoPanPaddingBottomRight: [20, 20] })
-          .bindTooltip(p.name_el || p.name);
-        marker.on("click", () => select(p.id, { fly: false }));
+        const marker = L.marker(p.start, { icon: iconFor(p, false), title: p.name_el || p.name, riseOnHover: true })
+          .bindTooltip(esc(p.name_el || p.name), { permanent: true, direction: "right", className: "lbl", offset: [2, 0] });
+        marker.on("click", () => select(p.id));
         items.push({ p, marker });
       });
-    const areas = [...new Set(items.map((x) => x.p.area))].sort((a, b) => a.localeCompare(b, "el"));
-    const sel = document.getElementById("area");
-    areas.forEach((a) => sel.insertAdjacentHTML("beforeend", `<option>${esc(a)}</option>`));
-    ["q", "area", "vmax"].forEach((id) => document.getElementById(id).addEventListener("input", render));
+    [...new Set(items.map((x) => x.p.area))].sort((a, b) => a.localeCompare(b, "el"))
+      .forEach((a) => $("area").insertAdjacentHTML("beforeend", `<option>${esc(a)}</option>`));
     render();
+    labels();
     const h = decodeURIComponent(location.hash.slice(1));
     if (h) select(h);
-    window.addEventListener("hashchange", () => {
-      const id = decodeURIComponent(location.hash.slice(1));
-      if (id && id !== activeId) select(id);
-    });
+    addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && (!active || id !== active.p.id)) select(id); });
   })
   .catch(() => toast("Δεν φορτώθηκαν τα δεδομένα"));
-
-const tb = document.getElementById("toggle-list");
-tb.onclick = () => {
-  const open = document.getElementById("panel").classList.toggle("open");
-  tb.setAttribute("aria-expanded", open);
-  tb.textContent = open ? "Χάρτης" : "Λίστα";
-};
+}
