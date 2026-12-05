@@ -133,7 +133,7 @@ fetch("data/canyons.geojson")
         const p = f.properties;
         p.start = [f.geometry.coordinates[1], f.geometry.coordinates[0]];
         const marker = L.circleMarker(p.start, { radius: 8, color: "#fff", weight: 2, fillColor: colorOf(p), fillOpacity: 0.95 })
-          .bindPopup(popupHtml(p), { maxWidth: 320 })
+          .bindPopup(popupHtml(p), { maxWidth: 320, autoPanPaddingTopLeft: [50, 70], autoPanPaddingBottomRight: [20, 20] })
           .bindTooltip(p.name_el || p.name);
         marker.on("click", () => select(p.id, { fly: false }));
         items.push({ p, marker });
@@ -145,6 +145,10 @@ fetch("data/canyons.geojson")
     render();
     const h = decodeURIComponent(location.hash.slice(1));
     if (h) select(h);
+    window.addEventListener("hashchange", () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (id && id !== activeId) select(id);
+    });
   })
   .catch(() => toast("Δεν φορτώθηκαν τα δεδομένα"));
 
