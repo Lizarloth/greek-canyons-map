@@ -1,5 +1,14 @@
 // Χάρτης φαραγγιών Ελλάδας. Όλα τα δεδομένα: data/canyons.geojson
 {
+// Ρυθμίσεις προειδοποίησης βροχής (mm). Άλλαξέ τες ελεύθερα.
+const RAIN = {
+  pastDays: 3,        // πόσες προηγούμενες μέρες μετράμε
+  pastCaution: 10,    // σύνολο mm τις προηγούμενες μέρες για «Προσοχή»
+  pastWarn: 25,       // σύνολο mm τις προηγούμενες μέρες για «Υψηλός κίνδυνος»
+  aheadDays: 3,       // πόσες μέρες μπροστά (σήμερα + 2)
+  dayCaution: 5,      // mm σε μία μέρα πρόγνωσης για «Προσοχή»
+  dayWarn: 20,        // mm σε μία μέρα πρόγνωσης για «Υψηλός κίνδυνος»
+};
 const HEX = { 1: "#1e8e3e", 2: "#7cb342", 3: "#f9ab00", 4: "#e8710a", 5: "#d93025", 6: "#d93025", 7: "#d93025" };
 const VLABEL = { 1: "Πολύ εύκολο", 2: "Εύκολο", 3: "Μέτριο", 4: "Δύσκολο", 5: "Πολύ δύσκολο", 6: "Ακραίο", 7: "Ακραίο" };
 const V_TXT = { 1: "ελάχιστα ή καθόλου ραπέλ", 2: "λίγα, μικρά ραπέλ (έως ~10 m)", 3: "ραπέλ έως ~30 m, απαιτεί τεχνική", 4: "πολλά ή μεγάλα ραπέλ, καλή τεχνική", 5: "ραπέλ άνω των 30 m, σύνθετες στάσεις" };
@@ -110,6 +119,7 @@ function detailHtml(p) {
     ${src ? `<a class="act" href="${esc(src.url)}" target="_blank" rel="noopener"><span class="c">${svg("web")}</span>Πηγή</a>` : ""}
   </div>
   <div class="stats">${stat(p.rappels, "ραπέλ")}${stat(p.max_rappel_m && p.max_rappel_m + " m", "μέγ. ραπέλ")}${stat(p.length_m && (p.length_m >= 1000 ? (p.length_m / 1000).toFixed(1) + " km" : p.length_m + " m"), "μήκος")}${stat(tot ? fmtMin(tot) : null, "συνολικά")}</div>
+  <div class="sec" id="wx"><h3>Καιρός και βροχή</h3><div class="empty">Φόρτωση πρόγνωσης…</div></div>
   ${(p.time_approach || p.time_descent || p.time_return) ? `<div class="sec"><h3>Χρόνοι</h3><div class="timeline">
     <div><b>${esc(p.time_approach || "–")}</b><span>προσέγγιση</span></div><div><b>${esc(p.time_descent || "–")}</b><span>κατάβαση</span></div><div><b>${esc(p.time_return || "–")}</b><span>επιστροφή</span></div></div></div>` : ""}
   <div class="sec"><h3>Τεχνικά στοιχεία</h3>
@@ -131,6 +141,73 @@ function detailHtml(p) {
   <div class="warn">${p.verified ? "Επαληθευμένο από την ομάδα." : "Μη επαληθευμένο από την ομάδα."} Οι πληροφορίες είναι ενδεικτικές και δεν αποτελούν οδηγό ασφαλείας. Τιμές και προγράμματα εταιρειών αλλάζουν, έλεγξε στη σελίδα τους.</div>`;
 }
 
+// Καιρός: Open-Meteo (δωρεάν, χωρίς κλειδί, CC BY 4.0)
+const wxCache = {};
+const WMO = (c) => (c === 0 ? ["☀️", "Αίθριος"] : c <= 2 ? ["🌤️", "Λίγα σύννεφα"] : c === 3 ? ["☁️", "Συννεφιά"] : c <= 48 ? ["🌫️", "Ομίχλη"]
+  : c <= 57 ? ["🌦️", "Ψιχάλα"] : c <= 67 ? ["🌧️", "Βροχή"] : c <= 77 ? ["🌨️", "Χιόνι"] : c <= 82 ? ["🌧️", "Μπόρες"] : c <= 86 ? ["🌨️", "Χιονόπτωση"] : ["⛈️", "Καταιγίδα"]);
+const DAYS = ["Κυρ", "Δευ", "Τρί", "Τετ", "Πέμ", "Παρ", "Σάβ"];
+const r1 = (x) => Math.round(x * 10) / 10;
+
+function rainRisk(d) {
+  const today = d.time.indexOf(d.today);
+  const past = d.precipitation_sum.slice(Math.max(0, today - RAIN.pastDays), today).reduce((s, x) => s + (x || 0), 0);
+  const ahead = d.precipitation_sum.slice(today, today + RAIN.aheadDays).map((x) => x || 0);
+  const aheadMax = Math.max(0, ...ahead);
+  const why = [];
+  let level = 0;
+  if (past >= RAIN.pastWarn) { level = 2; why.push(`Έπεσαν ${r1(past)} mm βροχής τις τελευταίες ${RAIN.pastDays} ημέρες. Το φαράγγι μπορεί να έχει ακόμα αυξημένη ροή.`); }
+  else if (past >= RAIN.pastCaution) { level = 1; why.push(`Έπεσαν ${r1(past)} mm βροχής τις τελευταίες ${RAIN.pastDays} ημέρες. Η ροή μπορεί να είναι αυξημένη.`); }
+  if (aheadMax >= RAIN.dayWarn) { level = 2; why.push(`Προβλέπονται έως ${r1(aheadMax)} mm σε μία μέρα τις επόμενες ${RAIN.aheadDays} ημέρες. Κίνδυνος απότομης αύξησης νερού.`); }
+  else if (aheadMax >= RAIN.dayCaution) { level = Math.max(level, 1); why.push(`Προβλέπεται βροχή έως ${r1(aheadMax)} mm σε μία μέρα τις επόμενες ${RAIN.aheadDays} ημέρες.`); }
+  if (!why.length) why.push(`Χωρίς σημαντική βροχή τις τελευταίες ${RAIN.pastDays} ημέρες (${r1(past)} mm) ούτε στην πρόγνωση.`);
+  return { level, why, past, today };
+}
+
+function wxHtml(p, data) {
+  const d = data.daily;
+  d.today = d.time[RAIN.pastDays];
+  const risk = rainRisk(d);
+  const L = [["ok", "Χαμηλός κίνδυνος από βροχή"], ["caution", "Προσοχή: βροχή"], ["warn", "Υψηλός κίνδυνος: νερό"]][risk.level];
+  const days = d.time.map((t, i) => {
+    const dt = new Date(t + "T12:00:00");
+    const [ic, txt] = WMO(d.weather_code[i]);
+    const rain = d.precipitation_sum[i] || 0;
+    return `<div class="wd${i < risk.today ? " past" : ""}${i === risk.today ? " now" : ""}" title="${txt}">
+      <span class="dn">${i === risk.today ? "Σήμερα" : DAYS[dt.getDay()]}</span><span class="wi">${ic}</span>
+      <span class="tt">${Math.round(d.temperature_2m_max[i])}° <small>${Math.round(d.temperature_2m_min[i])}°</small></span>
+      <span class="rr${rain >= RAIN.dayWarn ? " hi" : rain >= RAIN.dayCaution ? " mid" : ""}">${rain ? r1(rain) + " mm" : "–"}</span></div>`;
+  }).join("");
+  const [lat, lon] = p.start;
+  return `<h3>Καιρός και βροχή</h3>
+    <div class="risk ${L[0]}"><b>${L[1]}</b>${risk.why.map((w) => `<div>${esc(w)}</div>`).join("")}</div>
+    <div class="wdays">${days}</div>
+    <div class="wxnote">Οι γκρι μέρες είναι οι προηγούμενες ${RAIN.pastDays}. Η βροχή μετριέται στο σημείο εισόδου· σε μεγάλη λεκάνη απορροής μπορεί να έχει βρέξει πιο ψηλά ενώ εδώ όχι. Ενδεικτική εκτίμηση, όχι εγγύηση ασφάλειας: ρώτα ντόπιους ή εταιρείες για την τρέχουσα ροή.</div>
+    <div class="wxlinks">
+      <a href="https://www.windy.com/?rain,${lat},${lon},11,m:${lat.toFixed(3)},${lon.toFixed(3)}" target="_blank" rel="noopener">Windy ↗</a>
+      <a href="https://poseidon.hcmr.gr/map?model=meteo&param=custom" target="_blank" rel="noopener">Poseidon (ΕΛΚΕΘΕ) ↗</a>
+      <a href="https://open-meteo.com/en/docs?latitude=${lat}&longitude=${lon}" target="_blank" rel="noopener">Open-Meteo ↗</a>
+      <button class="linkbtn" data-windy="${lat},${lon}">Χάρτης βροχής εδώ</button>
+    </div>
+    <div id="windybox"></div>
+    <div class="wxsrc">Πρόγνωση: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)</div>`;
+}
+
+async function loadWeather(p) {
+  const box = () => $("wx");
+  try {
+    if (!wxCache[p.id] || Date.now() - wxCache[p.id].at > 30 * 60e3) {
+      const [lat, lon] = p.start;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&past_days=${RAIN.pastDays}&forecast_days=5&timezone=Europe%2FAthens`;
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(r.status);
+      wxCache[p.id] = { at: Date.now(), data: await r.json() };
+    }
+    if (active && active.p.id === p.id && box()) box().innerHTML = wxHtml(p, wxCache[p.id].data);
+  } catch {
+    if (box()) box().innerHTML = `<h3>Καιρός και βροχή</h3><div class="empty">Δεν φορτώθηκε η πρόγνωση. Δες στο <a href="https://www.windy.com/?rain,${p.start[0]},${p.start[1]},11" target="_blank" rel="noopener">Windy</a>.</div>`;
+  }
+}
+
 function select(id, { fly = true, animate = true } = {}) {
   const it = items.find((x) => x.p.id === id);
   if (!it) return;
@@ -149,6 +226,7 @@ function select(id, { fly = true, animate = true } = {}) {
   });
   $("detail").innerHTML = detailHtml(p);
   $("detail").hidden = false; $("detail").scrollTop = 0;
+  loadWeather(p);
   $("listview").hidden = true; $("chips").hidden = true;
   $("back").hidden = false; $("searchico").style.display = "none";
   $("q").value = p.name_el || p.name;
@@ -178,6 +256,12 @@ function back() {
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
 
 document.addEventListener("click", async (e) => {
+  const w = e.target.closest("[data-windy]");
+  if (w) {
+    const [la, lo] = w.dataset.windy.split(",");
+    $("windybox").innerHTML = `<iframe title="Windy" loading="lazy" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km%2Fh&zoom=9&overlay=rain&product=ecmwf&level=surface&lat=${la}&lon=${lo}&detailLat=${la}&detailLon=${lo}&marker=true&message=true"></iframe>`;
+    w.remove();
+  }
   const s = e.target.closest("[data-share]"), z = e.target.closest("[data-zoom]");
   if (z && active) focus(active.p);
   if (!s) return;
