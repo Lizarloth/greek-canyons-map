@@ -192,12 +192,25 @@ function wxHtml(p, data) {
     <div class="wxsrc">Πρόγνωση: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)</div>`;
 }
 
+// Μία κλήση για όλα τα φαράγγια, για τη σήμανση στη λίστα
+const riskOf = {};
+async function loadAllRisks() {
+  try {
+    const la = items.map((x) => x.p.start[0]).join(","), lo = items.map((x) => x.p.start[1]).join(",");
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=precipitation_sum&past_days=${RAIN.pastDays}&forecast_days=${RAIN.aheadDays}&timezone=Europe%2FAthens`);
+    if (!r.ok) return;
+    const arr = [].concat(await r.json());
+    arr.forEach((x, i) => { const d = x.daily; d.today = d.time[RAIN.pastDays]; riskOf[items[i].p.id] = rainRisk(d).level; });
+    render();
+  } catch { /* χωρίς σήμανση */ }
+}
+
 async function loadWeather(p) {
   const box = () => $("wx");
   try {
     if (!wxCache[p.id] || Date.now() - wxCache[p.id].at > 30 * 60e3) {
       const [lat, lon] = p.start;
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&past_days=${RAIN.pastDays}&forecast_days=5&timezone=Europe%2FAthens`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&past_days=${RAIN.pastDays}&forecast_days=4&timezone=Europe%2FAthens`;
       const r = await fetch(url);
       if (!r.ok) throw new Error(r.status);
       wxCache[p.id] = { at: Date.now(), data: await r.json() };
@@ -291,6 +304,7 @@ function render(fit) {
     li.innerHTML = `${pinSvg(colorOf(p), "pinico")}<div><div class="name">${esc(p.name_el || p.name)}</div>
       <div class="meta">${p.grade ? esc(p.grade) + " · " : ""}${esc(p.area)}</div>
       <div class="meta">${[p.rappels && p.rappels + " ραπέλ", p.max_rappel_m && "μέγ. " + p.max_rappel_m + " m", p.time_descent && "κατάβαση " + p.time_descent].filter(Boolean).map(esc).join(" · ")}</div>
+      ${riskOf[p.id] ? `<div class="rtag ${riskOf[p.id] === 2 ? "warn" : "caution"}">⚠ ${riskOf[p.id] === 2 ? "Υψηλός κίνδυνος: πολλή βροχή" : "Προσοχή: βροχή"}</div>` : ""}
       ${(p.operators || []).length ? `<div class="tag">Οργανωμένες εκδρομές · ${esc(p.operators.map((o) => o.name).filter((n) => !n.startsWith("Διάφοροι")).join(", "))}</div>` : ""}</div>`;
     li.onclick = () => select(p.id);
     list.appendChild(li);
@@ -336,6 +350,7 @@ fetch("data/canyons.geojson")
     render();
     map.fitBounds(L.latLngBounds(items.map((x) => x.p.start)), { paddingTopLeft: [isMobile() ? 20 : 430, 20], paddingBottomRight: [20, isMobile() ? 190 : 20] });
     labels();
+    loadAllRisks();
     const h = decodeURIComponent(location.hash.slice(1));
     if (h) select(h, { animate: false });
     addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && (!active || id !== active.p.id)) select(id); });
