@@ -248,6 +248,7 @@ fetch("data/canyons.geojson")
     [...new Set(items.map((x) => x.p.area))].sort((a, b) => a.localeCompare(b, "el"))
       .forEach((a) => $("area").insertAdjacentHTML("beforeend", `<option>${esc(a)}</option>`));
     render();
+    map.fitBounds(L.latLngBounds(items.map((x) => x.p.start)), { paddingTopLeft: [isMobile() ? 20 : 430, 20], paddingBottomRight: [20, isMobile() ? 190 : 20] });
     labels();
     const h = decodeURIComponent(location.hash.slice(1));
     if (h) select(h);
