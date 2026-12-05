@@ -74,8 +74,10 @@ function select(id, { fly = true } = {}) {
   [["parking_entry", "Π είσοδος"], ["parking_exit", "Π έξοδος"]].forEach(([k, t]) => {
     if (p[k]) L.marker(p[k], { icon: L.divIcon({ className: "", html: '<div style="background:#1d4ed8;color:#fff;font-weight:700;border-radius:4px;width:20px;height:20px;text-align:center;line-height:20px;border:2px solid #fff">P</div>', iconSize: [24, 24] }) }).bindTooltip(t).addTo(routeLayer);
   });
-  if (fly) map.flyTo(p.start, Math.max(map.getZoom(), 14), { duration: 0.8 });
-  it.marker.openPopup();
+  if (fly) {
+    map.once("moveend", () => it.marker.openPopup());
+    map.flyTo(p.start, Math.max(map.getZoom(), 14), { duration: 0.8 });
+  } else it.marker.openPopup();
   history.replaceState(null, "", "#" + id);
   document.querySelectorAll("#list li").forEach((li) => li.classList.toggle("active", li.dataset.id === id));
   document.getElementById("panel").classList.remove("open");
