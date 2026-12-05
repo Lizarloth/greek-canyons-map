@@ -29,8 +29,16 @@ const pinSvg = (c, cls = "") => `<svg class="${cls}" viewBox="0 0 28 36" width="
 
 // Χάρτης
 const map = L.map("map", { zoomControl: false, attributionControl: true }).setView([38.4, 23.6], 7);
-const voyager = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-  maxZoom: 19, subdomains: "abcd", attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' });
+// Κύριο υπόβαθρο: OpenFreeMap (δωρεάν, χωρίς κλειδί). Αν δεν υποστηρίζεται WebGL, πέφτουμε σε OSM.
+const ATTR = '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
+let voyager;
+try {
+  const gl = document.createElement("canvas").getContext("webgl2") || document.createElement("canvas").getContext("webgl");
+  if (!window.maplibregl || !L.maplibreGL || !gl) throw 0;
+  voyager = L.maplibreGL({ style: "https://tiles.openfreemap.org/styles/liberty", attribution: ATTR });
+} catch {
+  voyager = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
+}
 const topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
   maxZoom: 17, attribution: '© OpenStreetMap, SRTM | © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' });
 const sat = L.layerGroup([
