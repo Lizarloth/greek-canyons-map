@@ -131,7 +131,7 @@ function detailHtml(p) {
   <div class="warn">${p.verified ? "Επαληθευμένο από την ομάδα." : "Μη επαληθευμένο από την ομάδα."} Οι πληροφορίες είναι ενδεικτικές και δεν αποτελούν οδηγό ασφαλείας. Τιμές και προγράμματα εταιρειών αλλάζουν, έλεγξε στη σελίδα τους.</div>`;
 }
 
-function select(id, { fly = true } = {}) {
+function select(id, { fly = true, animate = true } = {}) {
   const it = items.find((x) => x.p.id === id);
   if (!it) return;
   if (active) active.marker.setIcon(iconFor(active.p, false)).setZIndexOffset(0);
@@ -153,14 +153,16 @@ function select(id, { fly = true } = {}) {
   $("back").hidden = false; $("searchico").style.display = "none";
   $("q").value = p.name_el || p.name;
   if (isMobile()) setSheet("half");
-  if (fly) focus(p);
+  if (fly) focus(p, animate);
   history.replaceState(null, "", "#" + id);
 }
 
-function focus(p) {
+function focus(p, animate = true) {
   const pts = [p.start, p.end, p.parking_entry, p.parking_exit].filter(Boolean);
   const pad = isMobile() ? { paddingTopLeft: [30, 30], paddingBottomRight: [30, innerHeight * 0.6] } : { paddingTopLeft: [440, 60], paddingBottomRight: [60, 60] };
-  map.flyToBounds(L.latLngBounds(pts), { ...pad, maxZoom: 15, duration: 0.8 });
+  const b = L.latLngBounds(pts);
+  if (animate) map.flyToBounds(b, { ...pad, maxZoom: 15, duration: 0.8 });
+  else map.fitBounds(b, { ...pad, maxZoom: 15, animate: false });
 }
 
 function back() {
@@ -251,7 +253,7 @@ fetch("data/canyons.geojson")
     map.fitBounds(L.latLngBounds(items.map((x) => x.p.start)), { paddingTopLeft: [isMobile() ? 20 : 430, 20], paddingBottomRight: [20, isMobile() ? 190 : 20] });
     labels();
     const h = decodeURIComponent(location.hash.slice(1));
-    if (h) select(h);
+    if (h) select(h, { animate: false });
     addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && (!active || id !== active.p.id)) select(id); });
   })
   .catch(() => toast("Δεν φορτώθηκαν τα δεδομένα"));
