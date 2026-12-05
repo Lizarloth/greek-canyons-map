@@ -86,7 +86,7 @@ function detailHtml(p) {
   const dest = p.parking_entry || p.start;
   const src = (p.sources || [])[0];
   const stat = (v, l) => `<div><b>${v ?? "–"}</b><span>${l}</span></div>`;
-  const row = (ic, k, v) => (v == null || v === "" ? "" : `<div class="row">${svg(ic)}<div><div class="k">${k}</div><div>${v}</div></div></div>`);
+  const row = (ic, k, v) => (v == null || v === "" || v === false || v === 0 ? "" : `<div class="row">${svg(ic)}<div><div class="k">${k}</div><div>${v}</div></div></div>`);
   const ll = (a) => `${a[0].toFixed(5)}, ${a[1].toFixed(5)}`;
   const gradeTxt = p.grade ? [p.vertical && `v${p.vertical}: ${V_TXT[p.vertical] || ""}`, p.aquatic && `a${p.aquatic}: ${A_TXT[p.aquatic] || ""}`, p.commitment && `${p.commitment}: ${C_TXT[p.commitment] || ""}`].filter(Boolean).map(esc).join("<br>") : null;
   const ops = (p.operators || []).map((o) => `<div class="op">
