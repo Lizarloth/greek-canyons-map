@@ -138,7 +138,7 @@ function detailHtml(p) {
   <div class="sec"><h3>Οργανωμένες εκδρομές</h3>${ops || '<div class="empty">Δεν έχουμε καταγράψει ακόμα εταιρεία που να το κάνει. Αν ξέρεις κάποια, πρόσθεσέ τη στο <a href="https://github.com/Lizarloth/greek-canyons-map" target="_blank" rel="noopener">GitHub</a> ή γράψε στο group.</div>'}</div>
   ${p.notes ? `<div class="sec"><h3>Σημειώσεις</h3><div class="note">${esc(p.notes)}</div></div>` : ""}
   <div class="sec"><h3>Πηγές</h3><ul class="src">${(p.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join("")}</ul></div>
-  <div class="warn">${p.verified ? "Επαληθευμένο από την ομάδα." : "Μη επαληθευμένο από την ομάδα."} Οι πληροφορίες είναι ενδεικτικές και δεν αποτελούν οδηγό ασφαλείας. Τιμές και προγράμματα εταιρειών αλλάζουν, έλεγξε στη σελίδα τους.</div>`;
+  <div class="disclaimer">${p.verified ? "Επαληθευμένο από την ομάδα." : "Μη επαληθευμένο από την ομάδα."} Οι πληροφορίες είναι ενδεικτικές και δεν αποτελούν οδηγό ασφαλείας. Τιμές και προγράμματα εταιρειών αλλάζουν, έλεγξε στη σελίδα τους.</div>`;
 }
 
 // Καιρός: Open-Meteo (δωρεάν, χωρίς κλειδί, CC BY 4.0)
@@ -304,7 +304,7 @@ function render(fit) {
     li.innerHTML = `${pinSvg(colorOf(p), "pinico")}<div><div class="name">${esc(p.name_el || p.name)}</div>
       <div class="meta">${p.grade ? esc(p.grade) + " · " : ""}${esc(p.area)}</div>
       <div class="meta">${[p.rappels && p.rappels + " ραπέλ", p.max_rappel_m && "μέγ. " + p.max_rappel_m + " m", p.time_descent && "κατάβαση " + p.time_descent].filter(Boolean).map(esc).join(" · ")}</div>
-      ${riskOf[p.id] ? `<div class="rtag ${riskOf[p.id] === 2 ? "warn" : "caution"}">⚠ ${riskOf[p.id] === 2 ? "Υψηλός κίνδυνος: πολλή βροχή" : "Προσοχή: βροχή"}</div>` : ""}
+      ${riskOf[p.id] ? `<div class="rtag ${riskOf[p.id] === 2 ? "r2" : "r1"}">⚠ ${riskOf[p.id] === 2 ? "Υψηλός κίνδυνος: πολλή βροχή" : "Προσοχή: βροχή"}</div>` : ""}
       ${(p.operators || []).length ? `<div class="tag">Οργανωμένες εκδρομές · ${esc(p.operators.map((o) => o.name).filter((n) => !n.startsWith("Διάφοροι")).join(", "))}</div>` : ""}</div>`;
     li.onclick = () => select(p.id);
     list.appendChild(li);

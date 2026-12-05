@@ -36,8 +36,8 @@ select.chip { padding-right: 6px; }
 #list .name { font-size: 15px; font-weight: 500; }
 #list .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
 .rtag { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 500; border-radius: 10px; padding: 1px 8px; }
-.rtag.caution { background: #fef7e0; color: #8a5a00; }
-.rtag.warn { background: #fce8e6; color: #a50e0e; }
+.rtag.r1 { background: #fef7e0; color: #8a5a00; }
+.rtag.r2 { background: #fce8e6; color: #a50e0e; }
 #list .tag { display: block; margin-top: 4px; font-size: 12px; color: #137333; }
 .pinico { width: 22px; height: 28px; flex: none; margin-top: 2px; }
 .credits { padding: 14px 20px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
@@ -83,7 +83,7 @@ select.chip { padding-right: 6px; }
 .note { font-size: 13px; }
 .src li { margin-bottom: 4px; }
 .src { padding-left: 18px; margin: 0; font-size: 13px; }
-.warn { font-size: 12px; color: var(--muted); padding: 14px 20px 24px; }
+.disclaimer { font-size: 12px; color: var(--muted); padding: 14px 20px 24px; }
 
 .risk { border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 10px; }
 .risk b { display: block; font-size: 14px; margin-bottom: 2px; }
