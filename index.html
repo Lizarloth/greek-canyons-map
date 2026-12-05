@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Φαράγγια Ελλάδας · Χάρτης Canyoning</title>
+<meta name="description" content="Διαδραστικός χάρτης με φαράγγια για canyoning στην Ελλάδα: βαθμολογία δυσκολίας, ραπέλ, χρόνοι, πάρκινγκ και πηγές.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Φαράγγια Ελλάδας · Χάρτης Canyoning">
+<meta property="og:description" content="Δες στον χάρτη τα φαράγγια για canyoning στην Ελλάδα, με δυσκολία, ραπέλ, χρόνους και σημεία πάρκινγκ.">
+<meta property="og:image" content="https://lizarloth.github.io/greek-canyons-map/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://lizarloth.github.io/greek-canyons-map/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧗</text></svg>">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🧗 Φαράγγια Ελλάδας <span>· canyoning</span></h1>
+  <button id="toggle-list" aria-controls="panel" aria-expanded="false">Λίστα</button>
+</header>
+<main>
+  <aside id="panel">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Αναζήτηση φαραγγιού…" aria-label="Αναζήτηση">
+      <div class="row">
+        <select id="area" aria-label="Περιοχή"><option value="">Όλες οι περιοχές</option></select>
+        <select id="vmax" aria-label="Μέγιστη κάθετη δυσκολία">
+          <option value="7">Κάθε δυσκολία</option>
+          <option value="2">Έως v2 (εύκολα)</option>
+          <option value="3">Έως v3</option>
+          <option value="4">Έως v4</option>
+        </select>
+      </div>
+      <div id="count" class="count"></div>
+    </div>
+    <ul id="list"></ul>
+    <footer class="credits">
+      Δεδομένα: <a href="https://www.opencanyon.org" target="_blank" rel="noopener">OpenCanyon</a> (CC BY-NC-SA 4.0).
+      Ενδεικτικές πληροφορίες, όχι οδηγός ασφαλείας: έλεγξε πάντα πρόσφατες αναφορές, καιρό και ροή νερού.
+      <a href="https://github.com/Lizarloth/greek-canyons-map" target="_blank" rel="noopener">Συνεισφορά / GitHub</a>
+    </footer>
+  </aside>
+  <div id="map"></div>
+</main>
+<div id="toast" role="status"></div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
