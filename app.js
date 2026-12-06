@@ -145,6 +145,7 @@ function detailHtml(p) {
   </div>
   <div class="stats">${stat(p.rappels, "ραπέλ")}${stat(p.max_rappel_m && p.max_rappel_m + " m", "μέγ. ραπέλ")}${stat(p.length_m && (p.length_m >= 1000 ? (p.length_m / 1000).toFixed(1) + " km" : p.length_m + " m"), "μήκος")}${stat(tot ? fmtMin(tot) : null, "συνολικά")}</div>
   <div class="sec" id="wx"><h3>Καιρός και βροχή</h3><div class="empty">Φόρτωση πρόγνωσης…</div></div>
+  <div class="sec" id="reports"></div>
   ${(p.time_approach || p.time_descent || p.time_return) ? `<div class="sec"><h3>Χρόνοι</h3><div class="timeline">
     <div><b>${esc(p.time_approach || "–")}</b><span>προσέγγιση</span></div><div><b>${esc(p.time_descent || "–")}</b><span>κατάβαση</span></div><div><b>${esc(p.time_return || "–")}</b><span>επιστροφή</span></div></div></div>` : ""}
   <div class="sec"><h3>Τεχνικά στοιχεία</h3>
@@ -267,6 +268,7 @@ function select(id, { fly = true, animate = true } = {}) {
   $("detail").innerHTML = detailHtml(p);
   $("detail").hidden = false; $("detail").scrollTop = 0;
   loadWeather(p);
+  if (window.CanyonReports) CanyonReports.load(p);
   $("listview").hidden = true; $("chips").hidden = true;
   $("back").hidden = false; $("searchico").style.display = "none";
   $("q").value = p.name_el || p.name;
@@ -379,7 +381,8 @@ fetch("data/canyons.geojson")
     labels();
     loadAllRisks();
     const h = decodeURIComponent(location.hash.slice(1));
-    if (h) select(h, { animate: false });
+    if (new URLSearchParams(location.search).get("c") && window.CanyonReports) CanyonReports.resume((id) => select(id, { animate: false }));
+    else if (h) select(h, { animate: false });
     addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && (!active || id !== active.p.id)) select(id); });
   })
   .catch(() => toast("Δεν φορτώθηκαν τα δεδομένα"));

@@ -55,3 +55,12 @@
 - Τα δεδομένα αυτού του repo διατίθενται επίσης με **CC BY-NC-SA 4.0** (μη εμπορική χρήση, αναφορά πηγής). Ο κώδικας με άδεια MIT.
 - Εταιρείες: στοιχεία από τις δημόσιες σελίδες των εκδρομών τους (trekking.gr, Manawa, Unlimited Adrenaline, Discover Greece), με link σε κάθε μία.
 - Χάρτες: © OpenStreetMap contributors, OpenFreeMap, OpenMapTiles, OpenTopoMap, Esri. Καιρός: Open-Meteo (CC BY 4.0).
+
+## Check-in και αναφορές κατάστασης
+
+Όποιος κατέβηκε πρόσφατα ένα φαράγγι μπορεί να αφήσει αναφορά (νερό, αγκυρώσεις, εμπόδια, φωτογραφίες). Οι αναφορές αποθηκεύονται στο Supabase και εμφανίζονται μόνο αφού τις εγκρίνει admin στο `admin.html`.
+
+- Ρύθμιση βήμα βήμα: [docs/supabase-setup.md](docs/supabase-setup.md)
+- Πίνακες και κανόνες ασφαλείας: `supabase/schema.sql`
+- Κλειδιά: `config.js` (μόνο Project URL και publishable key, ποτέ το secret key)
+- Αν το `config.js` είναι κενό, το site δείχνει «σύντομα» στη θέση των αναφορών.
