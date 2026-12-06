@@ -1,169 +1,190 @@
 {
  "type": "FeatureCollection",
- "license": "CC BY-NC-SA 4.0 — δεδομένα από OpenCanyon (opencanyon.org)",
+ "license": "CC BY-NC-SA 4.0 — δεδομένα από OpenCanyon (opencanyon.org) και την ομάδα",
  "features": [
   {
    "type": "Feature",
    "geometry": {
     "type": "Point",
     "coordinates": [
-     21.7251,
-     38.8062
+     20.777,
+     39.9019
     ]
    },
    "properties": {
-    "id": "karitsas",
-    "name": "Karitsas",
+    "id": "one-rope",
+    "name": "One Rope Canyon",
     "name_el": null,
-    "area": "Στερεά Ελλάδα",
+    "area": "Ήπειρος",
+    "grade": null,
+    "vertical": null,
+    "aquatic": null,
+    "commitment": null,
+    "rating": null,
+    "rappels": null,
+    "max_rappel_m": 46,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "2min",
+    "time_descent": "2h30",
+    "time_return": "45min",
+    "shuttle_km": null,
+    "water": "ξερό",
+    "season": null,
+    "start": [
+     39.9019,
+     20.777
+    ],
+    "end": null,
+    "parking_entry": null,
+    "parking_exit": null,
+    "anchors": null,
+    "last_descent": null,
+    "notes": "Ζαγόρι. Η περιγραφή στην πηγή δεν είναι επιβεβαιωμένη.",
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/canyon/e206efe6-2a48-4377-99e7-7f70bbbe7471"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.7224,
+     39.9653
+    ]
+   },
+   "properties": {
+    "id": "rogovos",
+    "name": "Rogovos",
+    "name_el": "Ρογκόβος",
+    "area": "Ήπειρος",
+    "grade": "v4 a4 III",
+    "vertical": 4,
+    "aquatic": 4,
+    "commitment": "III",
+    "rating": 2.3,
+    "rappels": 25,
+    "max_rappel_m": 23,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "20min",
+    "time_descent": "5h",
+    "time_return": "1h",
+    "shuttle_km": null,
+    "water": null,
+    "season": "Απρίλιος–Οκτώβριος",
+    "start": [
+     39.9653,
+     20.7224
+    ],
+    "end": [
+     39.9556,
+     20.714
+    ],
+    "parking_entry": [
+     39.967956,
+     20.717895
+    ],
+    "parking_exit": [
+     39.950168,
+     20.706944
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": "Ζαγόρι, πάρκινγκ στο Πάπιγκο.",
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
+     },
+     {
+      "name": "OpenCanyon GPX (Greece)",
+      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
+     }
+    ],
+    "verified": false,
+    "operators": [
+     {
+      "name": "Trekking Hellas",
+      "offer": "Advanced canyoning Papingo (Ρογκόβος)",
+      "season": "Απρίλιος–Οκτώβριος",
+      "duration": "~5 ώρες",
+      "min_age": "12+",
+      "price_from": "€90",
+      "details": "10 ραπέλ (μέγιστο 25 m), 800 m μήκος, 3 τσουλήθρες, 1 άλμα 2 m. Συνάντηση: Μεγάλο Πάπιγκο.",
+      "links": [
+       {
+        "name": "trekking.gr",
+        "url": "https://trekking.gr/en/activities/advanced-canyoning-papingo"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.1916,
+     39.3728
+    ]
+   },
+   "properties": {
+    "id": "mylopotamos-3",
+    "name": "Mylopotamos (III)",
+    "name_el": "Μυλοπόταμος (III)",
+    "area": "Θεσσαλία",
     "grade": "v3 a3 III",
     "vertical": 3,
     "aquatic": 3,
     "commitment": "III",
-    "rating": 2.85,
-    "rappels": 9,
-    "max_rappel_m": 26,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "10min",
-    "time_descent": "1h20",
+    "rating": 3.6,
+    "rappels": 10,
+    "max_rappel_m": 19,
+    "length_m": 2000,
+    "rope": "2x25m",
+    "time_approach": "20min",
+    "time_descent": "2h30",
     "time_return": "10min",
     "shuttle_km": null,
     "water": null,
-    "season": null,
+    "season": "Ιανουάριος–Μάιος, όταν έχει αρκετό νερό",
     "start": [
-     38.8062,
-     21.7251
+     39.3728,
+     23.1916
     ],
     "end": [
-     38.8056,
-     21.7211
+     39.374,
+     23.2035
     ],
     "parking_entry": [
-     38.803281,
-     21.723876
+     39.374888,
+     23.193039
     ],
     "parking_exit": [
-     38.805572,
-     21.719862
+     39.374765,
+     23.203328
     ],
-    "notes": null,
+    "anchors": null,
+    "last_descent": null,
+    "notes": "Πήλιο, κοντά στην Τσαγκαράδα.",
     "sources": [
      {
       "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/c2c1daa1-d3f6-47bd-a8f1-dd842708ff64"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     23.8464,
-     38.565
-    ]
-   },
-   "properties": {
-    "id": "kambia",
-    "name": "Kambia",
-    "name_el": null,
-    "area": "Στερεά Ελλάδα",
-    "grade": "v3 a3 IV",
-    "vertical": 3,
-    "aquatic": 3,
-    "commitment": "IV",
-    "rating": 2.9,
-    "rappels": null,
-    "max_rappel_m": 13,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "5min",
-    "time_descent": "2h10",
-    "time_return": "10min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     38.565,
-     23.8464
-    ],
-    "end": [
-     38.5633,
-     23.8436
-    ],
-    "parking_entry": [
-     38.565,
-     23.8467
-    ],
-    "parking_exit": [
-     38.563,
-     23.8426
-    ],
-    "notes": null,
-    "sources": [
+      "url": "https://www.opencanyon.org/en/canyon/ed6ccc6b-0a41-42f6-bf9d-df61d5cac786"
+     },
      {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/e3c4cd8f-7c40-4c7a-aa53-27610e87bce3"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     25.4941,
-     35.014
-    ]
-   },
-   "properties": {
-    "id": "panagia-kalami-1",
-    "name": "Panagia (Kalami I)",
-    "name_el": "Παναγία (Καλάμι I)",
-    "area": "Κρήτη",
-    "grade": "v2 a1 I",
-    "vertical": 2,
-    "aquatic": 1,
-    "commitment": "I",
-    "rating": 2.8,
-    "rappels": 7,
-    "max_rappel_m": 15,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "1h30",
-    "time_descent": "1h30",
-    "time_return": "10min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     35.014,
-     25.4941
-    ],
-    "end": [
-     35.008,
-     25.4958
-    ],
-    "parking_entry": [
-     35.01572,
-     25.49256
-    ],
-    "parking_exit": [
-     35.00517,
-     25.49589
-    ],
-    "notes": null,
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/a2d4701e-3ee1-43e3-9239-a66235dd282b"
+      "name": "Visit Greece",
+      "url": "https://www.visitgreece.gr/en/experiences/nature/gorges/canyoning-in-the-gorges-of-tsagarada"
      }
     ],
     "verified": false,
@@ -215,11 +236,199 @@
      39.642105,
      22.895665
     ],
+    "anchors": null,
+    "last_descent": null,
     "notes": "Υπάρχει και πάρκινγκ εισόδου για 4x4 πιο ψηλά.",
     "sources": [
      {
       "name": "OpenCanyon",
       "url": "https://www.opencanyon.org/en/canyon/5b35c282-d8fc-42a5-8b96-c06dd6023d99"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.84187,
+     35.08372
+    ]
+   },
+   "properties": {
+    "id": "ha",
+    "name": "Ha Canyon",
+    "name_el": "Φαράγγι Χα",
+    "area": "Κρήτη",
+    "grade": "v4 a3 V",
+    "vertical": 4,
+    "aquatic": 3,
+    "commitment": "V",
+    "rating": 3.5,
+    "rappels": 30,
+    "max_rappel_m": 33,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "15min",
+    "time_descent": "4h30",
+    "time_return": "10min",
+    "shuttle_km": 16,
+    "water": null,
+    "season": null,
+    "start": [
+     35.08372,
+     25.84187
+    ],
+    "end": [
+     35.086,
+     25.8336
+    ],
+    "parking_entry": [
+     35.08229,
+     25.84598
+    ],
+    "parking_exit": [
+     35.08691,
+     25.83234
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": "Η πάνω είσοδος (ξωκλήσι Αγ. Άννας) είναι η πιο όμορφη κατάβαση.",
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
+     },
+     {
+      "name": "OpenCanyon GPX (Greece)",
+      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.8696,
+     35.1188
+    ]
+   },
+   "properties": {
+    "id": "havgas",
+    "name": "Havgas",
+    "name_el": "Χαυγάς",
+    "area": "Κρήτη",
+    "grade": "v2 a2 I",
+    "vertical": 2,
+    "aquatic": 2,
+    "commitment": "I",
+    "rating": 2.3,
+    "rappels": null,
+    "max_rappel_m": 25,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "10min",
+    "time_descent": "1h30",
+    "time_return": "10min",
+    "shuttle_km": 4,
+    "water": null,
+    "season": null,
+    "start": [
+     35.1188,
+     25.8696
+    ],
+    "end": [
+     35.12211,
+     25.86372
+    ],
+    "parking_entry": [
+     35.1172,
+     25.87152
+    ],
+    "parking_exit": [
+     35.12226,
+     25.86012
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
+     },
+     {
+      "name": "OpenCanyon GPX (Greece)",
+      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.3912,
+     35.009
+    ]
+   },
+   "properties": {
+    "id": "kavousi-2",
+    "name": "Kavousi II",
+    "name_el": null,
+    "area": "Κρήτη",
+    "grade": "v2 a2 I",
+    "vertical": 2,
+    "aquatic": 2,
+    "commitment": "I",
+    "rating": 3.1,
+    "rappels": null,
+    "max_rappel_m": 22,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "45min",
+    "time_descent": "2h",
+    "time_return": "5min",
+    "shuttle_km": null,
+    "water": "ξερό",
+    "season": null,
+    "start": [
+     35.009,
+     25.3912
+    ],
+    "end": [
+     35.0048,
+     25.392
+    ],
+    "parking_entry": [
+     35.008286,
+     25.390422
+    ],
+    "parking_exit": [
+     35.004829,
+     25.391939
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
+     },
+     {
+      "name": "OpenCanyon GPX (Greece)",
+      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
      }
     ],
     "verified": false,
@@ -271,11 +480,133 @@
      35.1171,
      25.8721
     ],
+    "anchors": null,
+    "last_descent": null,
     "notes": null,
     "sources": [
      {
       "name": "OpenCanyon",
       "url": "https://www.opencanyon.org/en/canyon/2283789f-b66b-4bf3-85d3-19163acfd25a"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.4941,
+     35.014
+    ]
+   },
+   "properties": {
+    "id": "panagia-kalami-1",
+    "name": "Panagia (Kalami I)",
+    "name_el": "Παναγία (Καλάμι I)",
+    "area": "Κρήτη",
+    "grade": "v2 a1 I",
+    "vertical": 2,
+    "aquatic": 1,
+    "commitment": "I",
+    "rating": 2.8,
+    "rappels": 7,
+    "max_rappel_m": 15,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "1h30",
+    "time_descent": "1h30",
+    "time_return": "10min",
+    "shuttle_km": null,
+    "water": null,
+    "season": null,
+    "start": [
+     35.014,
+     25.4941
+    ],
+    "end": [
+     35.008,
+     25.4958
+    ],
+    "parking_entry": [
+     35.01572,
+     25.49256
+    ],
+    "parking_exit": [
+     35.00517,
+     25.49589
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/canyon/a2d4701e-3ee1-43e3-9239-a66235dd282b"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.324,
+     35.2067
+    ]
+   },
+   "properties": {
+    "id": "rodakino-a",
+    "name": "Rodakino A (Sikia)",
+    "name_el": "Ροδάκινο",
+    "area": "Κρήτη",
+    "grade": "v2 a1 II",
+    "vertical": 2,
+    "aquatic": 1,
+    "commitment": "II",
+    "rating": 1.85,
+    "rappels": null,
+    "max_rappel_m": 10,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "30min",
+    "time_descent": "2h",
+    "time_return": "10min",
+    "shuttle_km": null,
+    "water": null,
+    "season": null,
+    "start": [
+     35.2067,
+     24.324
+    ],
+    "end": [
+     35.2016,
+     24.3142
+    ],
+    "parking_entry": [
+     35.20075,
+     24.320027
+    ],
+    "parking_exit": [
+     35.2004,
+     24.315
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
+     },
+     {
+      "name": "OpenCanyon GPX (Greece)",
+      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
      }
     ],
     "verified": false,
@@ -327,6 +658,8 @@
      34.98882,
      25.29501
     ],
+    "anchors": null,
+    "last_descent": null,
     "notes": null,
     "sources": [
      {
@@ -358,51 +691,57 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     22.3562,
-     38.8444
+     25.4938,
+     35.01
     ]
    },
    "properties": {
-    "id": "kostalexi-2",
-    "name": "Kostalexi κάτω (II)",
-    "name_el": "Κωσταλέξη (κάτω)",
-    "area": "Στερεά Ελλάδα",
-    "grade": "v3 a2 III",
-    "vertical": 3,
-    "aquatic": 2,
-    "commitment": "III",
-    "rating": 3.0,
+    "id": "xerofarago",
+    "name": "Xerofarago (Kalami II)",
+    "name_el": "Ξεροφάραγγο (Καλάμι II)",
+    "area": "Κρήτη",
+    "grade": "v2 a1 II",
+    "vertical": 2,
+    "aquatic": 1,
+    "commitment": "II",
+    "rating": 2.45,
     "rappels": null,
-    "max_rappel_m": 20,
+    "max_rappel_m": 15,
     "length_m": null,
     "rope": null,
-    "time_approach": "10min",
-    "time_descent": "3h",
+    "time_approach": "45min",
+    "time_descent": "1h30",
     "time_return": "10min",
     "shuttle_km": null,
     "water": null,
     "season": null,
     "start": [
-     38.8444,
-     22.3562
+     35.01,
+     25.4938
     ],
     "end": [
-     38.8492,
-     22.3624
+     35.0076,
+     25.4951
     ],
     "parking_entry": [
-     38.8446,
-     22.3562
+     35.01012,
+     25.49214
     ],
     "parking_exit": [
-     38.8493,
-     22.363
+     35.00546,
+     25.49611
     ],
+    "anchors": null,
+    "last_descent": null,
     "notes": null,
     "sources": [
      {
       "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/221e701d-de9f-41dc-82cc-088358a8d699"
+      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
+     },
+     {
+      "name": "OpenCanyon GPX (Greece)",
+      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
      }
     ],
     "verified": false,
@@ -414,55 +753,742 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     22.3422,
-     38.8396
+     25.5512,
+     35.0618
     ]
    },
    "properties": {
-    "id": "kostalexi-1",
-    "name": "Kostalexi πάνω (I)",
-    "name_el": "Κωσταλέξη (πάνω)",
-    "area": "Στερεά Ελλάδα",
-    "grade": "v4 a2 V",
-    "vertical": 4,
-    "aquatic": 2,
-    "commitment": "V",
-    "rating": 2.0,
+    "id": "zonari",
+    "name": "Zonari",
+    "name_el": null,
+    "area": "Κρήτη",
+    "grade": "v3 a1 II",
+    "vertical": 3,
+    "aquatic": 1,
+    "commitment": "II",
+    "rating": null,
     "rappels": null,
-    "max_rappel_m": 55,
+    "max_rappel_m": 40,
     "length_m": null,
     "rope": null,
-    "time_approach": "30min",
+    "time_approach": "5min",
     "time_descent": "4h",
+    "time_return": "5min",
+    "shuttle_km": 15,
+    "water": null,
+    "season": null,
+    "start": [
+     35.0618,
+     25.5512
+    ],
+    "end": [
+     35.054,
+     25.5769
+    ],
+    "parking_entry": [
+     35.062118,
+     25.551099
+    ],
+    "parking_exit": [
+     35.054065,
+     25.577095
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": "Εναλλακτικό τέλος μέσω φαραγγιού Σαρακήνας (~1 ώρα επιπλέον).",
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
+     },
+     {
+      "name": "OpenCanyon GPX (Greece)",
+      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.9463,
+     40.1565
+    ]
+   },
+   "properties": {
+    "id": "chavos",
+    "name": "Chavos",
+    "name_el": "Φαράγγι Χάβου",
+    "area": "Μακεδονία",
+    "grade": "v2 a2 II",
+    "vertical": 2,
+    "aquatic": 2,
+    "commitment": "II",
+    "rating": 0.85,
+    "rappels": null,
+    "max_rappel_m": 7,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "1h45",
+    "time_descent": "1h40",
     "time_return": "15min",
     "shuttle_km": null,
     "water": null,
     "season": null,
     "start": [
-     38.8396,
-     22.3422
+     40.1565,
+     21.9463
     ],
-    "end": [
-     38.8444,
-     22.3561
-    ],
-    "parking_entry": [
-     38.8403,
-     22.3327
-    ],
-    "parking_exit": [
-     38.8446,
-     22.3562
-    ],
-    "notes": null,
+    "end": null,
+    "parking_entry": null,
+    "parking_exit": null,
+    "anchors": null,
+    "last_descent": null,
+    "notes": "Κατάλληλο για αρχάριους.",
     "sources": [
      {
       "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/3d3f67da-d925-47ff-8041-e8d73ee7e728"
+      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
+     },
+     {
+      "name": "OpenCanyon GPX (Greece)",
+      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
      }
     ],
     "verified": false,
     "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.428507,
+     40.140502
+    ]
+   },
+   "properties": {
+    "id": "orlias",
+    "name": "Orlias",
+    "name_el": "Φαράγγι Ορλιά",
+    "area": "Μακεδονία",
+    "grade": "v3 a3 II",
+    "vertical": 3,
+    "aquatic": 3,
+    "commitment": "II",
+    "rating": 3.1,
+    "rappels": 20,
+    "max_rappel_m": 28,
+    "length_m": 2300,
+    "rope": "2x30m",
+    "time_approach": "1h30",
+    "time_descent": "4h",
+    "time_return": "10min",
+    "shuttle_km": null,
+    "water": null,
+    "season": "Ιούνιος–Οκτώβριος (εμπορικές εκδρομές)",
+    "start": [
+     40.140502,
+     22.428507
+    ],
+    "end": [
+     40.149905,
+     22.437992
+    ],
+    "parking_entry": [
+     40.151333,
+     22.439499
+    ],
+    "parking_exit": [
+     40.151333,
+     22.439499
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": "Όλυμπος, κοντά στο Δίον.",
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/canyon/50b7297d-19c5-4a15-96ab-3d47d5cb82a4"
+     }
+    ],
+    "verified": false,
+    "operators": [
+     {
+      "name": "Trekking Hellas",
+      "offer": "Orlias canyoning (εμπορικό τμήμα, «waterpark»)",
+      "season": "Ιούνιος–Οκτώβριος",
+      "duration": "5–6 ώρες",
+      "min_age": "15+",
+      "price_from": "€90",
+      "details": "4 ραπέλ (μέγιστο ~10 m), 2 άλματα 1–2 m, 1 τσουλήθρα. Συνάντηση: εκκλησία Αγ. Κωνσταντίνου, ρέμα Ορλιά, Δίον. Είναι πιο σύντομο από την πλήρη τεχνική κατάβαση (20 ραπέλ).",
+      "links": [
+       {
+        "name": "trekking.gr",
+        "url": "https://trekking.gr/en/activities/orlias-canyoning"
+       }
+      ]
+     },
+     {
+      "name": "Διάφοροι πάροχοι",
+      "offer": "Canyoning στον Ορλιά μέσω πλατφορμών κρατήσεων",
+      "links": [
+       {
+        "name": "Unlimited Adrenaline",
+        "url": "https://www.unlimited-adrenaline.gr/canyoning-in-orlias-mt-olympos/a/en/2605"
+       },
+       {
+        "name": "Discover Greece",
+        "url": "https://www.discovergreece.com/experiences/canyoning-orlias-gorge-mt-olympus"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.9971,
+     40.1744
+    ]
+   },
+   "properties": {
+    "id": "servia",
+    "name": "Servia",
+    "name_el": "Σέρβια",
+    "area": "Μακεδονία",
+    "grade": "v2 a2 II",
+    "vertical": 2,
+    "aquatic": 2,
+    "commitment": "II",
+    "rating": 2.2,
+    "rappels": 8,
+    "max_rappel_m": 9,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "25min",
+    "time_descent": null,
+    "time_return": "5min",
+    "shuttle_km": null,
+    "water": null,
+    "season": null,
+    "start": [
+     40.1744,
+     21.9971
+    ],
+    "end": [
+     40.1796,
+     21.9947
+    ],
+    "parking_entry": [
+     40.180696,
+     21.994855
+    ],
+    "parking_exit": [
+     40.180696,
+     21.994855
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
+     },
+     {
+      "name": "OpenCanyon GPX (Greece)",
+      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.493522,
+     37.631353
+    ]
+   },
+   "properties": {
+    "id": "inachos-1",
+    "name": "Inachos I",
+    "name_el": "Ίναχος I",
+    "area": "Πελοπόννησος",
+    "grade": "v3 a2 II",
+    "vertical": 3,
+    "aquatic": 2,
+    "commitment": "II",
+    "rating": 3.8,
+    "rappels": 9,
+    "max_rappel_m": 26,
+    "length_m": 1100,
+    "rope": "2x30m",
+    "time_approach": "20min",
+    "time_descent": "1h40",
+    "time_return": "50min",
+    "shuttle_km": null,
+    "water": null,
+    "season": null,
+    "start": [
+     37.631353,
+     22.493522
+    ],
+    "end": [
+     37.638174,
+     22.494112
+    ],
+    "parking_entry": [
+     37.627662,
+     22.491801
+    ],
+    "parking_exit": [
+     37.627662,
+     22.491801
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/canyon/c88cbc75-a15a-4b02-b54a-4a006706fe87"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.468,
+     38.089
+    ]
+   },
+   "properties": {
+    "id": "kalithea",
+    "name": "Kalithea",
+    "name_el": null,
+    "area": "Πελοπόννησος",
+    "grade": "v4 a3 III",
+    "vertical": 4,
+    "aquatic": 3,
+    "commitment": "III",
+    "rating": 4.65,
+    "rappels": null,
+    "max_rappel_m": 20,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "15min",
+    "time_descent": "3h",
+    "time_return": "15min",
+    "shuttle_km": null,
+    "water": null,
+    "season": null,
+    "start": [
+     38.089,
+     22.468
+    ],
+    "end": null,
+    "parking_entry": [
+     38.0903,
+     22.4724
+    ],
+    "parking_exit": [
+     38.0994,
+     22.4698
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": "Εναλλακτική πάνω είσοδος: 5 ραπέλ, μέγιστο 10 m.",
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
+     },
+     {
+      "name": "OpenCanyon GPX (Greece)",
+      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.8208,
+     37.3987
+    ]
+   },
+   "properties": {
+    "id": "neda",
+    "name": "Neda (Stomio waterfalls)",
+    "name_el": "Στόμιο Νέδας",
+    "area": "Πελοπόννησος",
+    "grade": "v4 a3 II",
+    "vertical": 4,
+    "aquatic": 3,
+    "commitment": "II",
+    "rating": 4,
+    "rappels": 11,
+    "max_rappel_m": 36,
+    "length_m": 280,
+    "rope": "2x40m",
+    "time_approach": "25min",
+    "time_descent": "1h20",
+    "time_return": "15min",
+    "shuttle_km": null,
+    "water": null,
+    "season": null,
+    "start": [
+     37.3987,
+     21.8208
+    ],
+    "end": [
+     37.3964,
+     21.8206
+    ],
+    "parking_entry": [
+     37.3963,
+     21.8235
+    ],
+    "parking_exit": [
+     37.3963,
+     21.8235
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/canyon/92178f8b-def9-4fbd-87f1-830fe2a9dbea"
+     }
+    ],
+    "verified": false,
+    "operators": [
+     {
+      "name": "Explore Messinia",
+      "offer": "Canyoning στους καταρράκτες της Νέδας",
+      "duration": "4 ώρες",
+      "min_age": "10+",
+      "price_from": "€85",
+      "details": "Τελικό ραπέλ 23 m στον μεγάλο καταρράκτη. Εξοπλισμός, πιστοποιημένος οδηγός, φωτογραφίες.",
+      "links": [
+       {
+        "name": "Manawa",
+        "url": "https://www.manawa.com/en-GB/activity/greece/kalamata/canyoning/canyoning-excursion-at-neda-natural-waterpark-neda-river/11983"
+       },
+       {
+        "name": "Discover Greece",
+        "url": "https://www.discovergreece.com/activities-tours/canyoning-neda-waterfalls"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.122246,
+     38.123227
+    ]
+   },
+   "properties": {
+    "id": "vilivina",
+    "name": "Vilivina",
+    "name_el": "Φαράγγι Βιλιβίνας",
+    "area": "Πελοπόννησος",
+    "grade": "v2 a2 II",
+    "vertical": 2,
+    "aquatic": 2,
+    "commitment": "II",
+    "rating": 3.4,
+    "rappels": 14,
+    "max_rappel_m": 20,
+    "length_m": 800,
+    "rope": "2x25m",
+    "time_approach": "5min",
+    "time_descent": "2h",
+    "time_return": "15min",
+    "shuttle_km": null,
+    "water": null,
+    "season": null,
+    "start": [
+     38.123227,
+     22.122246
+    ],
+    "end": [
+     38.119232,
+     22.117456
+    ],
+    "parking_entry": [
+     38.123534,
+     22.1201
+    ],
+    "parking_exit": [
+     38.118852,
+     22.110647
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": "Κοντά στα Καλάβρυτα.",
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/canyon/341d8ee5-c535-49e5-b16b-f400494d09ca"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.6243,
+     40.4587
+    ]
+   },
+   "properties": {
+    "id": "fonias",
+    "name": "Fonias",
+    "name_el": "Φονιάς",
+    "area": "Σαμοθράκη",
+    "grade": "v4 a4 III",
+    "vertical": 4,
+    "aquatic": 4,
+    "commitment": "III",
+    "rating": 3.8,
+    "rappels": 32,
+    "max_rappel_m": 45,
+    "length_m": 4100,
+    "rope": null,
+    "time_approach": "1h",
+    "time_descent": "7h",
+    "time_return": "20min",
+    "shuttle_km": null,
+    "water": null,
+    "season": "Ιούλιος–Αύγουστος (ιδανικά Αύγουστος)",
+    "start": [
+     40.4587,
+     25.6243
+    ],
+    "end": [
+     40.48032,
+     25.6459
+    ],
+    "parking_entry": [
+     40.4614,
+     25.6471
+    ],
+    "parking_exit": [
+     40.4903,
+     25.6549
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/canyon/a8631517-2abd-4d7e-9236-b28595b78f7a"
+     }
+    ],
+    "verified": false,
+    "operators": [
+     {
+      "name": "Hellas Canyon",
+      "offer": "Trekking & canyoning στον Φονιά",
+      "season": "Ιούλιος–Αύγουστος",
+      "duration": "6 ώρες (~3,5 ώρες μέσα στο φαράγγι)",
+      "min_age": "12+",
+      "price_from": "€85",
+      "details": "8 ραπέλ έως 25 m, άλματα και 2 τσουλήθρες. Χαρακτηρίζεται κατάλληλο για αρχάριους (πιθανότατα επιλεγμένο τμήμα).",
+      "links": [
+       {
+        "name": "Unlimited Adrenaline",
+        "url": "https://www.unlimited-adrenaline.gr/trekking-and-canyoning-fonias-canyon/a/en/1819"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.622067,
+     40.435214
+    ]
+   },
+   "properties": {
+    "id": "giali",
+    "name": "Giali",
+    "name_el": null,
+    "area": "Σαμοθράκη",
+    "grade": "v4 a3 III",
+    "vertical": 4,
+    "aquatic": 3,
+    "commitment": "III",
+    "rating": 4.5,
+    "rappels": null,
+    "max_rappel_m": 30,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "2h30",
+    "time_descent": "6h",
+    "time_return": "30min",
+    "shuttle_km": null,
+    "water": null,
+    "season": null,
+    "start": [
+     40.435214,
+     25.622067
+    ],
+    "end": [
+     40.4087,
+     25.6507
+    ],
+    "parking_entry": [
+     40.4613,
+     25.6473
+    ],
+    "parking_exit": [
+     40.396198,
+     25.5787
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": "Τέλος σε βοτσαλωτή παραλία, επιστροφή με βάρκα.",
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
+     },
+     {
+      "name": "OpenCanyon GPX (Greece)",
+      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
+     }
+    ],
+    "verified": false,
+    "operators": [
+     {
+      "name": "Hellas Canyon",
+      "offer": "«Samothrace on edge», 5ήμερο για προχωρημένους (Φονιάς II, Γριά Βάθρα, Γιαλί, Κρεμαστός)",
+      "season": "Αύγουστος",
+      "duration": "5 ημέρες",
+      "min_age": "16+",
+      "price_from": "€350",
+      "details": "Το Γιαλί είναι μέρος του 5ήμερου προγράμματος.",
+      "links": [
+       {
+        "name": "Unlimited Adrenaline",
+        "url": "https://www.app.unlimited-adrenaline.gr/samothrace-on-edge-canyoning-for-advanced-on-the-2nd-of-august/a/en/1785"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.598457,
+     40.473206
+    ]
+   },
+   "properties": {
+    "id": "gria-vathra",
+    "name": "Gria Vathra",
+    "name_el": "Γριά Βάθρα",
+    "area": "Σαμοθράκη",
+    "grade": "v4 a3 III",
+    "vertical": 4,
+    "aquatic": 3,
+    "commitment": "III",
+    "rating": 4.1,
+    "rappels": null,
+    "max_rappel_m": null,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "2h30",
+    "time_descent": "6h",
+    "time_return": "20min",
+    "shuttle_km": null,
+    "water": null,
+    "season": null,
+    "start": [
+     40.473206,
+     25.598457
+    ],
+    "end": [
+     40.4878,
+     25.6124
+    ],
+    "parking_entry": [
+     40.4914,
+     25.5913
+    ],
+    "parking_exit": [
+     40.497464,
+     25.60338
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": "Από τα καλύτερα φαράγγια του νησιού. Πάρκινγκ στα Θέρμα.",
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/canyon/f2d6bea6-ea57-4ca2-b64b-39ae80149852"
+     }
+    ],
+    "verified": false,
+    "operators": [
+     {
+      "name": "Hellas Canyon",
+      "offer": "«Samothrace on edge», 5ήμερο για προχωρημένους (Φονιάς II, Γριά Βάθρα, Γιαλί, Κρεμαστός)",
+      "season": "Αύγουστος",
+      "duration": "5 ημέρες",
+      "min_age": "16+",
+      "price_from": "€350",
+      "details": "Η Γριά Βάθρα έχει τις μεγαλύτερες τσουλήθρες του προγράμματος.",
+      "links": [
+       {
+        "name": "Unlimited Adrenaline",
+        "url": "https://www.app.unlimited-adrenaline.gr/samothrace-on-edge-canyoning-for-advanced-on-the-2nd-of-august/a/en/1785"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -510,6 +1536,8 @@
      40.396198,
      25.5787
     ],
+    "anchors": null,
+    "last_descent": null,
     "notes": "Δυνατή και πρόσβαση με βάρκα.",
     "sources": [
      {
@@ -566,6 +1594,8 @@
      40.39607,
      25.579
     ],
+    "anchors": null,
+    "last_descent": null,
     "notes": "Έξοδος στη θάλασσα, επιστροφή με βάρκα.",
     "sources": [
      {
@@ -638,6 +1668,8 @@
      38.740993,
      21.674743
     ],
+    "anchors": null,
+    "last_descent": null,
     "notes": "Πάρκινγκ στο χωριό Τόρνος (Ευρυτανία).",
     "sources": [
      {
@@ -658,55 +1690,53 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     25.5512,
-     35.0618
+     23.8464,
+     38.565
     ]
    },
    "properties": {
-    "id": "zonari",
-    "name": "Zonari",
+    "id": "kambia",
+    "name": "Kambia",
     "name_el": null,
-    "area": "Κρήτη",
-    "grade": "v3 a1 II",
+    "area": "Στερεά Ελλάδα",
+    "grade": "v3 a3 IV",
     "vertical": 3,
-    "aquatic": 1,
-    "commitment": "II",
-    "rating": null,
+    "aquatic": 3,
+    "commitment": "IV",
+    "rating": 2.9,
     "rappels": null,
-    "max_rappel_m": 40,
+    "max_rappel_m": 13,
     "length_m": null,
     "rope": null,
     "time_approach": "5min",
-    "time_descent": "4h",
-    "time_return": "5min",
-    "shuttle_km": 15,
+    "time_descent": "2h10",
+    "time_return": "10min",
+    "shuttle_km": null,
     "water": null,
     "season": null,
     "start": [
-     35.0618,
-     25.5512
+     38.565,
+     23.8464
     ],
     "end": [
-     35.054,
-     25.5769
+     38.5633,
+     23.8436
     ],
     "parking_entry": [
-     35.062118,
-     25.551099
+     38.565,
+     23.8467
     ],
     "parking_exit": [
-     35.054065,
-     25.577095
+     38.563,
+     23.8426
     ],
-    "notes": "Εναλλακτικό τέλος μέσω φαραγγιού Σαρακήνας (~1 ώρα επιπλέον).",
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
     "sources": [
      {
       "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
-     },
-     {
-      "name": "OpenCanyon GPX (Greece)",
-      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
+      "url": "https://www.opencanyon.org/en/canyon/e3c4cd8f-7c40-4c7a-aa53-27610e87bce3"
      }
     ],
     "verified": false,
@@ -718,1139 +1748,169 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     25.622067,
-     40.435214
+     21.7251,
+     38.8062
     ]
    },
    "properties": {
-    "id": "giali",
-    "name": "Giali",
+    "id": "karitsas",
+    "name": "Karitsas",
     "name_el": null,
-    "area": "Σαμοθράκη",
-    "grade": "v4 a3 III",
-    "vertical": 4,
-    "aquatic": 3,
-    "commitment": "III",
-    "rating": 4.5,
-    "rappels": null,
-    "max_rappel_m": 30,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "2h30",
-    "time_descent": "6h",
-    "time_return": "30min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     40.435214,
-     25.622067
-    ],
-    "end": [
-     40.4087,
-     25.6507
-    ],
-    "parking_entry": [
-     40.4613,
-     25.6473
-    ],
-    "parking_exit": [
-     40.396198,
-     25.5787
-    ],
-    "notes": "Τέλος σε βοτσαλωτή παραλία, επιστροφή με βάρκα.",
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
-     },
-     {
-      "name": "OpenCanyon GPX (Greece)",
-      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
-     }
-    ],
-    "verified": false,
-    "operators": [
-     {
-      "name": "Hellas Canyon",
-      "offer": "«Samothrace on edge», 5ήμερο για προχωρημένους (Φονιάς II, Γριά Βάθρα, Γιαλί, Κρεμαστός)",
-      "season": "Αύγουστος",
-      "duration": "5 ημέρες",
-      "min_age": "16+",
-      "price_from": "€350",
-      "details": "Το Γιαλί είναι μέρος του 5ήμερου προγράμματος.",
-      "links": [
-       {
-        "name": "Unlimited Adrenaline",
-        "url": "https://www.app.unlimited-adrenaline.gr/samothrace-on-edge-canyoning-for-advanced-on-the-2nd-of-august/a/en/1785"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     25.8696,
-     35.1188
-    ]
-   },
-   "properties": {
-    "id": "havgas",
-    "name": "Havgas",
-    "name_el": "Χαυγάς",
-    "area": "Κρήτη",
-    "grade": "v2 a2 I",
-    "vertical": 2,
-    "aquatic": 2,
-    "commitment": "I",
-    "rating": 2.3,
-    "rappels": null,
-    "max_rappel_m": 25,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "10min",
-    "time_descent": "1h30",
-    "time_return": "10min",
-    "shuttle_km": 4,
-    "water": null,
-    "season": null,
-    "start": [
-     35.1188,
-     25.8696
-    ],
-    "end": [
-     35.12211,
-     25.86372
-    ],
-    "parking_entry": [
-     35.1172,
-     25.87152
-    ],
-    "parking_exit": [
-     35.12226,
-     25.86012
-    ],
-    "notes": null,
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
-     },
-     {
-      "name": "OpenCanyon GPX (Greece)",
-      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     22.468,
-     38.089
-    ]
-   },
-   "properties": {
-    "id": "kalithea",
-    "name": "Kalithea",
-    "name_el": null,
-    "area": "Πελοπόννησος",
-    "grade": "v4 a3 III",
-    "vertical": 4,
-    "aquatic": 3,
-    "commitment": "III",
-    "rating": 4.65,
-    "rappels": null,
-    "max_rappel_m": 20,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "15min",
-    "time_descent": "3h",
-    "time_return": "15min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     38.089,
-     22.468
-    ],
-    "end": null,
-    "parking_entry": [
-     38.0903,
-     22.4724
-    ],
-    "parking_exit": [
-     38.0994,
-     22.4698
-    ],
-    "notes": "Εναλλακτική πάνω είσοδος: 5 ραπέλ, μέγιστο 10 m.",
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
-     },
-     {
-      "name": "OpenCanyon GPX (Greece)",
-      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     20.7224,
-     39.9653
-    ]
-   },
-   "properties": {
-    "id": "rogovos",
-    "name": "Rogovos",
-    "name_el": "Ρογκόβος",
-    "area": "Ήπειρος",
-    "grade": "v4 a4 III",
-    "vertical": 4,
-    "aquatic": 4,
-    "commitment": "III",
-    "rating": 2.3,
-    "rappels": 25,
-    "max_rappel_m": 23,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "20min",
-    "time_descent": "5h",
-    "time_return": "1h",
-    "shuttle_km": null,
-    "water": null,
-    "season": "Απρίλιος–Οκτώβριος",
-    "start": [
-     39.9653,
-     20.7224
-    ],
-    "end": [
-     39.9556,
-     20.714
-    ],
-    "parking_entry": [
-     39.967956,
-     20.717895
-    ],
-    "parking_exit": [
-     39.950168,
-     20.706944
-    ],
-    "notes": "Ζαγόρι, πάρκινγκ στο Πάπιγκο.",
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
-     },
-     {
-      "name": "OpenCanyon GPX (Greece)",
-      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
-     }
-    ],
-    "verified": false,
-    "operators": [
-     {
-      "name": "Trekking Hellas",
-      "offer": "Advanced canyoning Papingo (Ρογκόβος)",
-      "season": "Απρίλιος–Οκτώβριος",
-      "duration": "~5 ώρες",
-      "min_age": "12+",
-      "price_from": "€90",
-      "details": "10 ραπέλ (μέγιστο 25 m), 800 m μήκος, 3 τσουλήθρες, 1 άλμα 2 m. Συνάντηση: Μεγάλο Πάπιγκο.",
-      "links": [
-       {
-        "name": "trekking.gr",
-        "url": "https://trekking.gr/en/activities/advanced-canyoning-papingo"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     21.9971,
-     40.1744
-    ]
-   },
-   "properties": {
-    "id": "servia",
-    "name": "Servia",
-    "name_el": "Σέρβια",
-    "area": "Μακεδονία",
-    "grade": "v2 a2 II",
-    "vertical": 2,
-    "aquatic": 2,
-    "commitment": "II",
-    "rating": 2.2,
-    "rappels": 8,
-    "max_rappel_m": 9,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "25min",
-    "time_descent": null,
-    "time_return": "5min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     40.1744,
-     21.9971
-    ],
-    "end": [
-     40.1796,
-     21.9947
-    ],
-    "parking_entry": [
-     40.180696,
-     21.994855
-    ],
-    "parking_exit": [
-     40.180696,
-     21.994855
-    ],
-    "notes": null,
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
-     },
-     {
-      "name": "OpenCanyon GPX (Greece)",
-      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     25.4938,
-     35.01
-    ]
-   },
-   "properties": {
-    "id": "xerofarago",
-    "name": "Xerofarago (Kalami II)",
-    "name_el": "Ξεροφάραγγο (Καλάμι II)",
-    "area": "Κρήτη",
-    "grade": "v2 a1 II",
-    "vertical": 2,
-    "aquatic": 1,
-    "commitment": "II",
-    "rating": 2.45,
-    "rappels": null,
-    "max_rappel_m": 15,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "45min",
-    "time_descent": "1h30",
-    "time_return": "10min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     35.01,
-     25.4938
-    ],
-    "end": [
-     35.0076,
-     25.4951
-    ],
-    "parking_entry": [
-     35.01012,
-     25.49214
-    ],
-    "parking_exit": [
-     35.00546,
-     25.49611
-    ],
-    "notes": null,
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
-     },
-     {
-      "name": "OpenCanyon GPX (Greece)",
-      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     24.324,
-     35.2067
-    ]
-   },
-   "properties": {
-    "id": "rodakino-a",
-    "name": "Rodakino A (Sikia)",
-    "name_el": "Ροδάκινο",
-    "area": "Κρήτη",
-    "grade": "v2 a1 II",
-    "vertical": 2,
-    "aquatic": 1,
-    "commitment": "II",
-    "rating": 1.85,
-    "rappels": null,
-    "max_rappel_m": 10,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "30min",
-    "time_descent": "2h",
-    "time_return": "10min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     35.2067,
-     24.324
-    ],
-    "end": [
-     35.2016,
-     24.3142
-    ],
-    "parking_entry": [
-     35.20075,
-     24.320027
-    ],
-    "parking_exit": [
-     35.2004,
-     24.315
-    ],
-    "notes": null,
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
-     },
-     {
-      "name": "OpenCanyon GPX (Greece)",
-      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     25.84187,
-     35.08372
-    ]
-   },
-   "properties": {
-    "id": "ha",
-    "name": "Ha Canyon",
-    "name_el": "Φαράγγι Χα",
-    "area": "Κρήτη",
-    "grade": "v4 a3 V",
-    "vertical": 4,
-    "aquatic": 3,
-    "commitment": "V",
-    "rating": 3.5,
-    "rappels": 30,
-    "max_rappel_m": 33,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "15min",
-    "time_descent": "4h30",
-    "time_return": "10min",
-    "shuttle_km": 16,
-    "water": null,
-    "season": null,
-    "start": [
-     35.08372,
-     25.84187
-    ],
-    "end": [
-     35.086,
-     25.8336
-    ],
-    "parking_entry": [
-     35.08229,
-     25.84598
-    ],
-    "parking_exit": [
-     35.08691,
-     25.83234
-    ],
-    "notes": "Η πάνω είσοδος (ξωκλήσι Αγ. Άννας) είναι η πιο όμορφη κατάβαση.",
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
-     },
-     {
-      "name": "OpenCanyon GPX (Greece)",
-      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     25.3912,
-     35.009
-    ]
-   },
-   "properties": {
-    "id": "kavousi-2",
-    "name": "Kavousi II",
-    "name_el": null,
-    "area": "Κρήτη",
-    "grade": "v2 a2 I",
-    "vertical": 2,
-    "aquatic": 2,
-    "commitment": "I",
-    "rating": 3.1,
-    "rappels": null,
-    "max_rappel_m": 22,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "45min",
-    "time_descent": "2h",
-    "time_return": "5min",
-    "shuttle_km": null,
-    "water": "ξερό",
-    "season": null,
-    "start": [
-     35.009,
-     25.3912
-    ],
-    "end": [
-     35.0048,
-     25.392
-    ],
-    "parking_entry": [
-     35.008286,
-     25.390422
-    ],
-    "parking_exit": [
-     35.004829,
-     25.391939
-    ],
-    "notes": null,
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
-     },
-     {
-      "name": "OpenCanyon GPX (Greece)",
-      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     21.9463,
-     40.1565
-    ]
-   },
-   "properties": {
-    "id": "chavos",
-    "name": "Chavos",
-    "name_el": "Φαράγγι Χάβου",
-    "area": "Μακεδονία",
-    "grade": "v2 a2 II",
-    "vertical": 2,
-    "aquatic": 2,
-    "commitment": "II",
-    "rating": 0.85,
-    "rappels": null,
-    "max_rappel_m": 7,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "1h45",
-    "time_descent": "1h40",
-    "time_return": "15min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     40.1565,
-     21.9463
-    ],
-    "end": null,
-    "parking_entry": null,
-    "parking_exit": null,
-    "notes": "Κατάλληλο για αρχάριους.",
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/list?filters%5Bcountry_id%5D=88"
-     },
-     {
-      "name": "OpenCanyon GPX (Greece)",
-      "url": "https://playground.opencanyon.org/media/000/166/356/Greece.gpx"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     22.122246,
-     38.123227
-    ]
-   },
-   "properties": {
-    "id": "vilivina",
-    "name": "Vilivina",
-    "name_el": "Φαράγγι Βιλιβίνας",
-    "area": "Πελοπόννησος",
-    "grade": "v2 a2 II",
-    "vertical": 2,
-    "aquatic": 2,
-    "commitment": "II",
-    "rating": 3.4,
-    "rappels": 14,
-    "max_rappel_m": 20,
-    "length_m": 800,
-    "rope": "2x25m",
-    "time_approach": "5min",
-    "time_descent": "2h",
-    "time_return": "15min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     38.123227,
-     22.122246
-    ],
-    "end": [
-     38.119232,
-     22.117456
-    ],
-    "parking_entry": [
-     38.123534,
-     22.1201
-    ],
-    "parking_exit": [
-     38.118852,
-     22.110647
-    ],
-    "notes": "Κοντά στα Καλάβρυτα.",
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/341d8ee5-c535-49e5-b16b-f400494d09ca"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     22.493522,
-     37.631353
-    ]
-   },
-   "properties": {
-    "id": "inachos-1",
-    "name": "Inachos I",
-    "name_el": "Ίναχος I",
-    "area": "Πελοπόννησος",
-    "grade": "v3 a2 II",
-    "vertical": 3,
-    "aquatic": 2,
-    "commitment": "II",
-    "rating": 3.8,
-    "rappels": 9,
-    "max_rappel_m": 26,
-    "length_m": 1100,
-    "rope": "2x30m",
-    "time_approach": "20min",
-    "time_descent": "1h40",
-    "time_return": "50min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     37.631353,
-     22.493522
-    ],
-    "end": [
-     37.638174,
-     22.494112
-    ],
-    "parking_entry": [
-     37.627662,
-     22.491801
-    ],
-    "parking_exit": [
-     37.627662,
-     22.491801
-    ],
-    "notes": null,
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/c88cbc75-a15a-4b02-b54a-4a006706fe87"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     20.777,
-     39.9019
-    ]
-   },
-   "properties": {
-    "id": "one-rope",
-    "name": "One Rope Canyon",
-    "name_el": null,
-    "area": "Ήπειρος",
-    "grade": null,
-    "vertical": null,
-    "aquatic": null,
-    "commitment": null,
-    "rating": null,
-    "rappels": null,
-    "max_rappel_m": 46,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "2min",
-    "time_descent": "2h30",
-    "time_return": "45min",
-    "shuttle_km": null,
-    "water": "ξερό",
-    "season": null,
-    "start": [
-     39.9019,
-     20.777
-    ],
-    "end": null,
-    "parking_entry": null,
-    "parking_exit": null,
-    "notes": "Ζαγόρι. Η περιγραφή στην πηγή δεν είναι επιβεβαιωμένη.",
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/e206efe6-2a48-4377-99e7-7f70bbbe7471"
-     }
-    ],
-    "verified": false,
-    "operators": []
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     22.428507,
-     40.140502
-    ]
-   },
-   "properties": {
-    "id": "orlias",
-    "name": "Orlias",
-    "name_el": "Φαράγγι Ορλιά",
-    "area": "Μακεδονία",
-    "grade": "v3 a3 II",
-    "vertical": 3,
-    "aquatic": 3,
-    "commitment": "II",
-    "rating": 3.1,
-    "rappels": 20,
-    "max_rappel_m": 28,
-    "length_m": 2300,
-    "rope": "2x30m",
-    "time_approach": "1h30",
-    "time_descent": "4h",
-    "time_return": "10min",
-    "shuttle_km": null,
-    "water": null,
-    "season": "Ιούνιος–Οκτώβριος (εμπορικές εκδρομές)",
-    "start": [
-     40.140502,
-     22.428507
-    ],
-    "end": [
-     40.149905,
-     22.437992
-    ],
-    "parking_entry": [
-     40.151333,
-     22.439499
-    ],
-    "parking_exit": [
-     40.151333,
-     22.439499
-    ],
-    "notes": "Όλυμπος, κοντά στο Δίον.",
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/50b7297d-19c5-4a15-96ab-3d47d5cb82a4"
-     }
-    ],
-    "verified": false,
-    "operators": [
-     {
-      "name": "Trekking Hellas",
-      "offer": "Orlias canyoning (εμπορικό τμήμα, «waterpark»)",
-      "season": "Ιούνιος–Οκτώβριος",
-      "duration": "5–6 ώρες",
-      "min_age": "15+",
-      "price_from": "€90",
-      "details": "4 ραπέλ (μέγιστο ~10 m), 2 άλματα 1–2 m, 1 τσουλήθρα. Συνάντηση: εκκλησία Αγ. Κωνσταντίνου, ρέμα Ορλιά, Δίον. Είναι πιο σύντομο από την πλήρη τεχνική κατάβαση (20 ραπέλ).",
-      "links": [
-       {
-        "name": "trekking.gr",
-        "url": "https://trekking.gr/en/activities/orlias-canyoning"
-       }
-      ]
-     },
-     {
-      "name": "Διάφοροι πάροχοι",
-      "offer": "Canyoning στον Ορλιά μέσω πλατφορμών κρατήσεων",
-      "links": [
-       {
-        "name": "Unlimited Adrenaline",
-        "url": "https://www.unlimited-adrenaline.gr/canyoning-in-orlias-mt-olympos/a/en/2605"
-       },
-       {
-        "name": "Discover Greece",
-        "url": "https://www.discovergreece.com/experiences/canyoning-orlias-gorge-mt-olympus"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     21.8208,
-     37.3987
-    ]
-   },
-   "properties": {
-    "id": "neda",
-    "name": "Neda (Stomio waterfalls)",
-    "name_el": "Στόμιο Νέδας",
-    "area": "Πελοπόννησος",
-    "grade": "v4 a3 II",
-    "vertical": 4,
-    "aquatic": 3,
-    "commitment": "II",
-    "rating": 4.0,
-    "rappels": 11,
-    "max_rappel_m": 36,
-    "length_m": 280,
-    "rope": "2x40m",
-    "time_approach": "25min",
-    "time_descent": "1h20",
-    "time_return": "15min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     37.3987,
-     21.8208
-    ],
-    "end": [
-     37.3964,
-     21.8206
-    ],
-    "parking_entry": [
-     37.3963,
-     21.8235
-    ],
-    "parking_exit": [
-     37.3963,
-     21.8235
-    ],
-    "notes": null,
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/92178f8b-def9-4fbd-87f1-830fe2a9dbea"
-     }
-    ],
-    "verified": false,
-    "operators": [
-     {
-      "name": "Explore Messinia",
-      "offer": "Canyoning στους καταρράκτες της Νέδας",
-      "duration": "4 ώρες",
-      "min_age": "10+",
-      "price_from": "€85",
-      "details": "Τελικό ραπέλ 23 m στον μεγάλο καταρράκτη. Εξοπλισμός, πιστοποιημένος οδηγός, φωτογραφίες.",
-      "links": [
-       {
-        "name": "Manawa",
-        "url": "https://www.manawa.com/en-GB/activity/greece/kalamata/canyoning/canyoning-excursion-at-neda-natural-waterpark-neda-river/11983"
-       },
-       {
-        "name": "Discover Greece",
-        "url": "https://www.discovergreece.com/activities-tours/canyoning-neda-waterfalls"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     25.598457,
-     40.473206
-    ]
-   },
-   "properties": {
-    "id": "gria-vathra",
-    "name": "Gria Vathra",
-    "name_el": "Γριά Βάθρα",
-    "area": "Σαμοθράκη",
-    "grade": "v4 a3 III",
-    "vertical": 4,
-    "aquatic": 3,
-    "commitment": "III",
-    "rating": 4.1,
-    "rappels": null,
-    "max_rappel_m": null,
-    "length_m": null,
-    "rope": null,
-    "time_approach": "2h30",
-    "time_descent": "6h",
-    "time_return": "20min",
-    "shuttle_km": null,
-    "water": null,
-    "season": null,
-    "start": [
-     40.473206,
-     25.598457
-    ],
-    "end": [
-     40.4878,
-     25.6124
-    ],
-    "parking_entry": [
-     40.4914,
-     25.5913
-    ],
-    "parking_exit": [
-     40.497464,
-     25.60338
-    ],
-    "notes": "Από τα καλύτερα φαράγγια του νησιού. Πάρκινγκ στα Θέρμα.",
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/f2d6bea6-ea57-4ca2-b64b-39ae80149852"
-     }
-    ],
-    "verified": false,
-    "operators": [
-     {
-      "name": "Hellas Canyon",
-      "offer": "«Samothrace on edge», 5ήμερο για προχωρημένους (Φονιάς II, Γριά Βάθρα, Γιαλί, Κρεμαστός)",
-      "season": "Αύγουστος",
-      "duration": "5 ημέρες",
-      "min_age": "16+",
-      "price_from": "€350",
-      "details": "Η Γριά Βάθρα έχει τις μεγαλύτερες τσουλήθρες του προγράμματος.",
-      "links": [
-       {
-        "name": "Unlimited Adrenaline",
-        "url": "https://www.app.unlimited-adrenaline.gr/samothrace-on-edge-canyoning-for-advanced-on-the-2nd-of-august/a/en/1785"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     25.6243,
-     40.4587
-    ]
-   },
-   "properties": {
-    "id": "fonias",
-    "name": "Fonias",
-    "name_el": "Φονιάς",
-    "area": "Σαμοθράκη",
-    "grade": "v4 a4 III",
-    "vertical": 4,
-    "aquatic": 4,
-    "commitment": "III",
-    "rating": 3.8,
-    "rappels": 32,
-    "max_rappel_m": 45,
-    "length_m": 4100,
-    "rope": null,
-    "time_approach": "1h",
-    "time_descent": "7h",
-    "time_return": "20min",
-    "shuttle_km": null,
-    "water": null,
-    "season": "Ιούλιος–Αύγουστος (ιδανικά Αύγουστος)",
-    "start": [
-     40.4587,
-     25.6243
-    ],
-    "end": [
-     40.48032,
-     25.6459
-    ],
-    "parking_entry": [
-     40.4614,
-     25.6471
-    ],
-    "parking_exit": [
-     40.4903,
-     25.6549
-    ],
-    "notes": null,
-    "sources": [
-     {
-      "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/a8631517-2abd-4d7e-9236-b28595b78f7a"
-     }
-    ],
-    "verified": false,
-    "operators": [
-     {
-      "name": "Hellas Canyon",
-      "offer": "Trekking & canyoning στον Φονιά",
-      "season": "Ιούλιος–Αύγουστος",
-      "duration": "6 ώρες (~3,5 ώρες μέσα στο φαράγγι)",
-      "min_age": "12+",
-      "price_from": "€85",
-      "details": "8 ραπέλ έως 25 m, άλματα και 2 τσουλήθρες. Χαρακτηρίζεται κατάλληλο για αρχάριους (πιθανότατα επιλεγμένο τμήμα).",
-      "links": [
-       {
-        "name": "Unlimited Adrenaline",
-        "url": "https://www.unlimited-adrenaline.gr/trekking-and-canyoning-fonias-canyon/a/en/1819"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     23.1916,
-     39.3728
-    ]
-   },
-   "properties": {
-    "id": "mylopotamos-3",
-    "name": "Mylopotamos (III)",
-    "name_el": "Μυλοπόταμος (III)",
-    "area": "Θεσσαλία",
+    "area": "Στερεά Ελλάδα",
     "grade": "v3 a3 III",
     "vertical": 3,
     "aquatic": 3,
     "commitment": "III",
-    "rating": 3.6,
-    "rappels": 10,
-    "max_rappel_m": 19,
-    "length_m": 2000,
-    "rope": "2x25m",
-    "time_approach": "20min",
-    "time_descent": "2h30",
+    "rating": 2.85,
+    "rappels": 9,
+    "max_rappel_m": 26,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "10min",
+    "time_descent": "1h20",
     "time_return": "10min",
     "shuttle_km": null,
     "water": null,
-    "season": "Ιανουάριος–Μάιος, όταν έχει αρκετό νερό",
+    "season": null,
     "start": [
-     39.3728,
-     23.1916
+     38.8062,
+     21.7251
     ],
     "end": [
-     39.374,
-     23.2035
+     38.8056,
+     21.7211
     ],
     "parking_entry": [
-     39.374888,
-     23.193039
+     38.803281,
+     21.723876
     ],
     "parking_exit": [
-     39.374765,
-     23.203328
+     38.805572,
+     21.719862
     ],
-    "notes": "Πήλιο, κοντά στην Τσαγκαράδα.",
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
     "sources": [
      {
       "name": "OpenCanyon",
-      "url": "https://www.opencanyon.org/en/canyon/ed6ccc6b-0a41-42f6-bf9d-df61d5cac786"
-     },
+      "url": "https://www.opencanyon.org/en/canyon/c2c1daa1-d3f6-47bd-a8f1-dd842708ff64"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.3562,
+     38.8444
+    ]
+   },
+   "properties": {
+    "id": "kostalexi-2",
+    "name": "Kostalexi κάτω (II)",
+    "name_el": "Κωσταλέξη (κάτω)",
+    "area": "Στερεά Ελλάδα",
+    "grade": "v3 a2 III",
+    "vertical": 3,
+    "aquatic": 2,
+    "commitment": "III",
+    "rating": 3,
+    "rappels": null,
+    "max_rappel_m": 20,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "10min",
+    "time_descent": "3h",
+    "time_return": "10min",
+    "shuttle_km": null,
+    "water": null,
+    "season": null,
+    "start": [
+     38.8444,
+     22.3562
+    ],
+    "end": [
+     38.8492,
+     22.3624
+    ],
+    "parking_entry": [
+     38.8446,
+     22.3562
+    ],
+    "parking_exit": [
+     38.8493,
+     22.363
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
+    "sources": [
      {
-      "name": "Visit Greece",
-      "url": "https://www.visitgreece.gr/en/experiences/nature/gorges/canyoning-in-the-gorges-of-tsagarada"
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/canyon/221e701d-de9f-41dc-82cc-088358a8d699"
+     }
+    ],
+    "verified": false,
+    "operators": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.3422,
+     38.8396
+    ]
+   },
+   "properties": {
+    "id": "kostalexi-1",
+    "name": "Kostalexi πάνω (I)",
+    "name_el": "Κωσταλέξη (πάνω)",
+    "area": "Στερεά Ελλάδα",
+    "grade": "v4 a2 V",
+    "vertical": 4,
+    "aquatic": 2,
+    "commitment": "V",
+    "rating": 2,
+    "rappels": null,
+    "max_rappel_m": 55,
+    "length_m": null,
+    "rope": null,
+    "time_approach": "30min",
+    "time_descent": "4h",
+    "time_return": "15min",
+    "shuttle_km": null,
+    "water": null,
+    "season": null,
+    "start": [
+     38.8396,
+     22.3422
+    ],
+    "end": [
+     38.8444,
+     22.3561
+    ],
+    "parking_entry": [
+     38.8403,
+     22.3327
+    ],
+    "parking_exit": [
+     38.8446,
+     22.3562
+    ],
+    "anchors": null,
+    "last_descent": null,
+    "notes": null,
+    "sources": [
+     {
+      "name": "OpenCanyon",
+      "url": "https://www.opencanyon.org/en/canyon/3d3f67da-d925-47ff-8041-e8d73ee7e728"
      }
     ],
     "verified": false,
