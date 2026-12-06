@@ -1,0 +1,51 @@
+# Σε κάθε αλλαγή στο main:
+#  1. ελέγχει το data/canyons.xlsx και το μετατρέπει σε data/canyons.geojson (αν έχει λάθη, σταματά εδώ)
+#  2. αποθηκεύει το νέο geojson στο repo
+#  3. δημοσιεύει τον χάρτη στο GitHub Pages
+name: Ενημέρωση και δημοσίευση χάρτη
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - name: Έλεγχος και μετατροπή Excel
+        run: python tools/excel_to_geojson.py data/canyons.xlsx data/canyons.geojson
+      - name: Αποθήκευση αλλαγών δεδομένων
+        run: |
+          if git diff --quiet data/canyons.geojson; then
+            echo "Τα δεδομένα δεν άλλαξαν."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/canyons.geojson
+            git commit -m "Ενημέρωση χάρτη από canyons.xlsx"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}

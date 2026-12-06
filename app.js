@@ -54,9 +54,34 @@ const sat = L.layerGroup([
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Imagery © Esri" }),
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }),
 ]);
-voyager.addTo(map);
 L.control.zoom({ position: "bottomright" }).addTo(map);
-L.control.layers({ "Χάρτης": voyager, "Ανάγλυφο": topo, "Δορυφόρος": sat }, null, { position: "topright" }).addTo(map);
+// Επιλογή χάρτη (θυμάται την τελευταία επιλογή)
+const BASES = [
+  { id: "map", label: "Χάρτης", layer: voyager, thumb: "https://tile.openstreetmap.org/7/71/49.png" },
+  { id: "terrain", label: "Ανάγλυφο", layer: topo, thumb: "https://a.tile.opentopomap.org/7/71/49.png" },
+  { id: "sat", label: "Δορυφόρος", layer: sat, thumb: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/7/49/71" },
+];
+let baseNow = null;
+function setBase(id) {
+  const b = BASES.find((x) => x.id === id) || BASES[0];
+  if (baseNow) map.removeLayer(baseNow.layer);
+  b.layer.addTo(map);
+  baseNow = b;
+  try { localStorage.setItem("base", b.id); } catch { /* ιδιωτική περιήγηση */ }
+  document.querySelectorAll(".bases button").forEach((x) => x.classList.toggle("on", x.dataset.base === b.id));
+}
+const baseCtl = L.control({ position: "topright" });
+baseCtl.onAdd = () => {
+  const d = L.DomUtil.create("div", "bases");
+  d.innerHTML = BASES.map((b) => `<button data-base="${b.id}" title="${b.label}"><img src="${b.thumb}" alt=""><span>${b.label}</span></button>`).join("");
+  L.DomEvent.disableClickPropagation(d);
+  d.addEventListener("click", (e) => { const b = e.target.closest("[data-base]"); if (b) setBase(b.dataset.base); });
+  return d;
+};
+baseCtl.addTo(map);
+let savedBase = null;
+try { savedBase = localStorage.getItem("base"); } catch { /* */ }
+setBase(savedBase || "map");
 L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
 const legend = L.control({ position: "bottomright" });
 legend.onAdd = () => {
@@ -127,6 +152,8 @@ function detailHtml(p) {
     ${row("rope", "Σχοινί", p.rope && esc(p.rope))}
     ${row("water", "Νερό", p.water && esc(p.water))}
     ${row("cal", "Εποχή", p.season && esc(p.season))}
+    ${row("rope", "Αγκυρώσεις", p.anchors && esc(p.anchors))}
+    ${row("cal", "Τελευταία γνωστή κατάβαση", p.last_descent && esc(p.last_descent))}
     ${row("car", "Shuttle", p.shuttle_km && `${p.shuttle_km} km με αυτοκίνητο από την έξοδο στην είσοδο`)}
   </div>
   <div class="sec"><h3>Πρόσβαση</h3>

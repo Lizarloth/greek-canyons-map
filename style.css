@@ -106,6 +106,13 @@ select.chip { padding-right: 6px; }
 #windybox iframe { width: 100%; height: 300px; border: 0; border-radius: 10px; margin-top: 10px; }
 .wxsrc { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
+.bases { display: flex; gap: 6px; background: #fff; padding: 6px; border-radius: 10px; box-shadow: var(--shadow); }
+.bases button { width: 72px; padding: 0; border: 2px solid transparent; border-radius: 8px; background: #fff; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; align-items: stretch; }
+.bases img { width: 100%; height: 40px; object-fit: cover; display: block; background: #e8eaed; }
+.bases span { font-size: 11px; color: var(--ink); padding: 3px 0; text-align: center; }
+.bases button.on { border-color: var(--blue); }
+.bases button.on span { color: var(--blue); font-weight: 500; }
+
 /* Σημεία χάρτη */
 .pin { transition: transform .15s; transform-origin: 50% 100%; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.35)); }
 .pin.sel { transform: scale(1.35); }
@@ -133,4 +140,6 @@ select.chip { padding-right: 6px; }
   .legend { display: none; }
   .hero { height: 72px; }
   .leaflet-top.leaflet-right { top: 0; }
+  .bases button { width: 54px; }
+  .bases img { height: 32px; }
 }
